@@ -1,7 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 /* ACD-1's pad (see pad.h). */
 #include "pad.h"
-#include <string.h>
 
 #define CHORUS_HZ 0.45f
 #define CHORUS_MID 0.009f              /* seconds: the taps' centre */
@@ -9,7 +8,7 @@
 
 void pad_init(pad_t *p, float sr)
 {
-    memset(p, 0, sizeof *p);
+    __builtin_memset(p, 0, sizeof *p);
     p->wave = VX_SAW;
     p->detune = 0.4f;
     p->octave = 0;
@@ -40,7 +39,7 @@ void pad_kill(pad_t *p)
         v->f.ic1 = v->f.ic2 = 0.0f;
         vx_svf_set(&v->f, 1000.0f, 0.0f, p->sr);
     }
-    memset(p->line, 0, sizeof p->line);
+    __builtin_memset(p->line, 0, sizeof p->line);
 }
 
 int pad_active(const pad_t *p)

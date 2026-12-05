@@ -1,7 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 /* ACD-1's sequencer (see acdseq.h). */
 #include "acdseq.h"
-#include <string.h>
 
 const char *const SQ_CHORD_NAME[SQ_NCHORD] = { "---", "min", "maj", "m7", "M7", "sus2", "sus4", "5th" };
 const char *const SQ_TIME_NAME[SQ_NTIME] = { "1/16", "1/16T", "1/8", "1/32" };
@@ -18,7 +17,7 @@ int sq_step_ticks(int time)
 void sq_set_default(sq_set_t *s)
 {
     int v, b;
-    memset(s, 0, sizeof *s);
+    __builtin_memset(s, 0, sizeof *s);
     for (v = 0; v < SQ_NVOICE; v++)
         for (b = 0; b < SQ_NBANK; b++) {
             s->bank[v][b].len = SQ_NSTEP;
@@ -79,7 +78,7 @@ static void restart(sq_voice_t *s)
 void sq_init(sq_t *q, sq_set_t *set, sq_out_fn out, void *ctx)
 {
     int v;
-    memset(q, 0, sizeof *q);
+    __builtin_memset(q, 0, sizeof *q);
     q->set = set;
     q->out = out;
     q->ctx = ctx;
@@ -462,7 +461,7 @@ void sq_roll(sq_bank_t *b, int voice, int root, int scale, uint32_t seed)
         scale = SC_MINOR;
     root = ((root % 12) + 12) % 12;
     n = scale_len(scale);
-    memset(b, 0, sizeof *b);
+    __builtin_memset(b, 0, sizeof *b);
     b->len = SQ_NSTEP;
     b->time = TM_16;
     if (!s)
