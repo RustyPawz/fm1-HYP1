@@ -1,0 +1,67 @@
+# ACD-1 live: it plays from boot (set 1, Sunburst); the three lanes; banks picked live (PRESETS queued, SEL +
+# PRESETS now, SEL + a white key); the bass's octave while it plays; the sequence off and the keys playing it
+expect set 0
+wait 1500
+expect playing 1
+expect view 0
+expect notes >10
+wait 120
+shot live.png
+# the lead's bank: queued to the end of its bank, then landing
+turn ALGO 1
+expect voice 1
+spin PRESET 1
+wait 10
+expect queued1 >-1
+wait 120
+shot live_queued.png
+wait 4000
+expect queued1 -1
+# SEL + a white key: the pad's bank 3, queued
+turn ALGO 1
+press SEL
+tapkey w5
+release SEL
+wait 10
+wait 4000
+expect bank2 5
+# the bass: an octave up as it plays, then back
+turn ALGO -2
+expect voice 0
+tap OCT+
+wait 10
+expect voct0 1
+tap OCT-
+wait 10
+expect voct0 0
+# the bass's sequence off: the keys play it
+tap FX
+wait 20
+expect seq0 0
+key w0 down
+wait 300
+key w0 up
+wait 120
+shot live_keys.png
+tap FX
+wait 20
+expect seq0 1
+# mutes: FX held, black key 2 mutes the lead
+press FX
+wait 500
+expect fxwin 1
+tapkey b1
+wait 120
+shot mutes.png
+release FX
+wait 20
+expect mutes 2
+# stop, and from the top
+tap PLAY
+wait 50
+expect playing 0
+press SEL
+tap PLAY
+release SEL
+wait 50
+expect playing 1

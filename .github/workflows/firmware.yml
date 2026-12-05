@@ -2,8 +2,8 @@
 # HYP-1 on GitHub: every push to the default branch builds the firmware with JieLi's toolchain (Linux
 # x86-64, as GitHub's runners are), runs the tests, and publishes the site to this repository's GitHub
 # Pages: the web installer with this build in it, the browser emulator, and the .fwsc to download.
-# LOF-1 (lof1/), ECO-1 (eco1/), GRAV-1 (grav1/), CTY-1 (cty1/) and BIT-1 (bit1/), experimental, versions 0.x, are built
-# alongside, their pages under lof/, eco/, grav/, cty/ and bit/, and a dropdown on every page switches between them. The root is a front
+# LOF-1 (lof1/), ECO-1 (eco1/), GRAV-1 (grav1/), CTY-1 (cty1/), BIT-1 (bit1/) and ACD-1 (acd1/), experimental, versions 0.x, are
+# built alongside, their pages under lof/, eco/, grav/, cty/, bit/ and acd/, and a dropdown on every page switches between them. The root is a front
 # page for them all (tools/site/hub.py); HYP-1's own landing is under hyp/.
 #
 # Once, in the repository's Settings > Pages: Source = "GitHub Actions". Then the installer is at
@@ -12,10 +12,11 @@
 name: firmware
 # HYP-1 is built on fm1-base (base/, a git submodule: the platform, the update loader, the installer page, the browser
 # emulator's glue); the experimental firmwares in their folders still carry their own copies of Felucca's platform.
-# The branch fm1-base-move builds and tests the same way and publishes nothing (the deploy job is main's alone).
+# The branches fm1-base-move and acd1 build and test the same way and publish nothing (the deploy job is main's alone):
+# their firmware is in the run's artifacts, to try on an FM-1 before it goes to main.
 on:
   push:
-    branches: [main, master, fm1-base-move]
+    branches: [main, master, fm1-base-move, acd1]
   workflow_dispatch:
 permissions:
   contents: read
@@ -88,6 +89,7 @@ jobs:
           echo "GV=0.$((N / 100 % 100)).$((N % 100))" >> "$GITHUB_ENV"     # GRAV-1: likewise
           echo "CV=0.$((N / 100 % 100)).$((N % 100))" >> "$GITHUB_ENV"     # CTY-1: likewise
           echo "BV=0.$((N / 100 % 100)).$((N % 100))" >> "$GITHUB_ENV"     # BIT-1: likewise
+          echo "AV=0.$((N / 100 % 100)).$((N % 100))" >> "$GITHUB_ENV"     # ACD-1: likewise
       - name: Build the firmware
         run: |
           set -o pipefail
@@ -237,6 +239,29 @@ jobs:
           python3 tools/gen_manual_figures.py
           EN_VERSION="$BV" sh web/emu/build_clang.sh
           REPO_URL="https://github.com/$GITHUB_REPOSITORY/tree/main/bit1" python3 tools/make_pages.py "build/amb-$BV.fwsc" "$BV" ../build/pages/bit
+      # ACD-1, experimental, in acd1/: the same, its pages under acd/
+      - name: ACD-1 (experimental) — build
+        id: acd
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          cd acd1
+          sh build.sh --release "$AV" 2>&1 | tee build.log || {
+            echo "::warning title=ACD-1 build failed::$(tail -60 build.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+            exit 1
+          }
+          grep -E "^\s+ok\s" build.log | sed 's/^\s*ok\s*/::notice title=ACD-1 check::/' || true
+          sh tests/run_tests.sh 2>&1 | tee tests.log || {
+            echo "::warning title=ACD-1 tests failed::$(grep -A12 FAIL tests.log | head -60 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+            exit 1
+          }
+          mkdir -p build/site_shots
+          build/host/amb_host tools/site/shots.amb build/site_shots > build/site_shots/log.txt
+          python3 tools/site/mockups.py
+          python3 tools/site/panda.py
+          python3 tools/gen_manual_figures.py
+          EN_VERSION="$AV" sh web/emu/build_clang.sh
+          REPO_URL="https://github.com/$GITHUB_REPOSITORY/tree/main/acd1" python3 tools/make_pages.py "build/amb-$AV.fwsc" "$AV" ../build/pages/acd
       - name: The front page, all the firmwares (HYP-1's landing moves to hyp/)
         run: REPO_URL="https://github.com/$GITHUB_REPOSITORY" python3 tools/site/hub.py build/pages
       - name: OPEN-1's page (open1/ in the repository; open1/README.md says how to post an update)
@@ -274,6 +299,11 @@ jobs:
         with:
           name: bit1-firmware-${{ env.BV }}
           path: bit1/build/amb-${{ env.BV }}.fwsc
+      - uses: actions/upload-artifact@v4
+        if: steps.acd.outcome == 'success'
+        with:
+          name: acd1-firmware-${{ env.AV }}
+          path: acd1/build/amb-${{ env.AV }}.fwsc
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/pages

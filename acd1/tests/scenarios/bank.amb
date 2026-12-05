@@ -1,0 +1,73 @@
+# ACD-1 Bank page: a bass line written with REC (stopped: each key heard and written, the cursor moving on),
+# a step's gate, accent and slide, octave and semitone from the knobs and SEL + OCT; copy into an empty bank;
+# SEL + REC rolls a line; SEL + EDIT clears; length from SEL + knob 1
+tap PLAY
+wait 50
+expect playing 0
+tap SEQ
+expect view 1
+expect ebank 0
+press SEL
+spin K3 4
+release SEL
+expect ebank 4
+expect empty0.4 1
+tap REC
+expect rec 1
+tapkey w0
+tapkey w2
+tapkey w4
+tapkey w7
+expect step 4
+expect note0.4.0 53
+expect note0.4.3 65
+expect gate0.4.1 1
+wait 120
+shot bank_rec.png
+tap REC
+expect rec 0
+# step 2: accent and slide, an octave up; then a semitone down
+spin SELECT -3
+expect step 1
+spin K3 3
+spin K4 1
+expect flags0.4.1 7
+press SEL
+tap OCT-
+release SEL
+expect note0.4.1 56
+# step 4 a tie, step 5 a rest
+spin SELECT 2
+spin K2 1
+expect gate0.4.3 2
+spin SELECT 1
+spin K2 -1
+expect gate0.4.4 0
+wait 120
+shot bank_edit.png
+# length 12
+press SEL
+spin K1 -4
+release SEL
+expect len0.4 12
+# copy into the next empty bank (5)
+tap EDIT
+expect ebank 5
+expect note0.5.0 53
+# roll a line into bank 5, then clear it
+press SEL
+tap REC
+release SEL
+expect empty0.5 0
+wait 120
+shot bank_rolled.png
+press SEL
+tap EDIT
+release SEL
+expect empty0.5 1
+expect dirty 1
+# the pad's bank: its chord knob
+turn ALGO 2
+expect voice 2
+wait 120
+shot bank_pad.png

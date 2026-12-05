@@ -1,0 +1,40 @@
+# ACD-1 Chain page: the lead's chain built from the banks it plays (EDIT adds the bank playing), the entry's
+# bank and repeats from the knobs, on with knob 3, then the last entry off; the link (knob 4) and its map
+wait 200
+turn ALGO 1
+tap ARP
+expect view 4
+expect chainlen1 0
+tap EDIT
+expect chainlen1 1
+expect ent 0
+spin SELECT 1
+expect ent 1
+spin K1 2
+expect chainlen1 2
+spin K2 1
+spin SELECT 1
+spin K1 3
+expect chainlen1 3
+spin K3 1
+wait 20
+expect chainon1 1
+wait 120
+shot chain.png
+wait 6000
+press SEL
+tap EDIT
+release SEL
+expect chainlen1 2
+# the lead off its link, then on link B, its map for scene 3 to bank 7
+spin K4 -2
+expect link1 0
+spin K4 2
+expect link1 2
+press SEL
+spin K1 2
+spin K2 4
+release SEL
+wait 120
+shot chain_map.png
+expect dirty 1

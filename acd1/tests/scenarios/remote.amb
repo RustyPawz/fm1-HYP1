@@ -1,0 +1,47 @@
+# ACD-1 remote (SEL + GLO): the FM-1 goes quiet (no notes, no MIDI of its own) and sends its panel on channel 16
+# (hello each second, buttons, keys, knobs); the browser's answer links it and lights the panel; SEL + GLO
+# again gives it back, playing as it was
+wait 1000
+expect playing 1
+press SEL
+tap GLO
+release SEL
+wait 100
+expect remote 1
+expect playing 0
+wait 120
+shot remote_waiting.png
+# quiet: two seconds, only the hellos go out
+mark
+wait 2000
+expect notes_since 0
+expect midi_since 2
+# the panel: a button, a key, a knob (each a message, a button and a key two: down and up)
+mark
+tap EDIT
+tapkey w0
+turn K1 1
+expect midi_since 5
+expect notes_since 0
+# the browser answers: linked; its lights on the panel (EDIT lit, white key 1 lit)
+midi BF 75 7F
+midi BF 6A 7F
+midi 9F 30 64
+wait 100
+expect remote 2
+leds
+wait 120
+shot remote_linked.png
+# the browser goes quiet for 3 s: waiting again
+wait 3500
+expect remote 1
+# back, playing again
+press SEL
+tap GLO
+release SEL
+wait 500
+expect remote 0
+expect playing 1
+mark
+wait 1000
+expect notes_since >0

@@ -1,0 +1,78 @@
+# ACD-1 sound pages: each voice's pages (ENV, again for the next), the Space pages (LFO), the Setup pages
+# (GLO) and the five themes; a help card (a page button held)
+wait 600
+tap ENV
+expect view 2
+wait 120
+shot voice_bass_filter.png
+spin K1 -20
+expect dirty 1
+tap ENV
+expect vpage 1
+wait 120
+shot voice_bass_drive.png
+turn ALGO 1
+tap ENV
+expect vpage 1
+wait 120
+shot voice_lead_filter.png
+tap ENV
+wait 120
+shot voice_lead_amp.png
+turn ALGO 1
+tap ENV
+tap ENV
+wait 120
+shot voice_pad_amp.png
+tap LFO
+expect view 3
+wait 120
+shot space_delay.png
+tap LFO
+wait 120
+shot space_master.png
+tap LFO
+wait 120
+shot space_key.png
+tap GLO
+expect view 5
+wait 120
+shot setup.png
+spin K2 1
+wait 120
+shot theme_green.png
+tap HOME
+wait 300
+wait 120
+shot live_green.png
+tap GLO
+spin K2 1
+tap HOME
+wait 300
+wait 120
+shot live_purple.png
+tap GLO
+spin K2 1
+tap HOME
+wait 300
+wait 120
+shot live_blue.png
+tap GLO
+spin K2 1
+tap HOME
+wait 300
+wait 120
+shot live_red.png
+tap GLO
+spin K2 -4
+expect par68 0
+tap GLO
+expect setpage 1
+wait 120
+shot setup_device.png
+press SEQ
+wait 1000
+expect help 10
+wait 120
+shot help.png
+release SEQ
