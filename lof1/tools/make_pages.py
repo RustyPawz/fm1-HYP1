@@ -115,7 +115,7 @@ footer .ver { font-family: "Barlow Semi Condensed", sans-serif; color: var(--mut
 <main>
 <header class="site"><a class="home" href="./"><img class="panda" src="img/panda.png" width="64" height="50" alt="">LOF-1<span class="exp">Experimental</span></a>
   <nav><a href="emu/">Emulator</a><a href="install/">Install</a><a href="manual/">Manual</a><a href="__REPO__">Source</a><a class="yt" href="https://www.youtube.com/@RedtailWorks">YouTube</a><a href="https://www.redtail.works">RedtailWorks</a></nav></header>
-<div class="expnote"><b>Experimental.</b> LOF-1 is new: built and tested in the simulator and in the emulator here, not yet on a real FM-1. Install it at your own risk; HYP-1, or M-VAVE's own firmware, goes back on the same way.</div>
+<div class="expnote"><b>On the FM-1:</b> LOF-1 works on the FM-1, but you may hear some audio stutter at times.</div>
 <img class="hero" src="img/lof-hero.png" width="1600" height="1161" alt="An M-VAVE FM-1 running LOF-1: a record turning, the chord Dm7, following you; the Groove page's Tempo, Swing, Jazz and Busy below it.">
 <p class="lede"><b>LOF-1</b> turns the M-VAVE FM-1 into a lofi groovebox. You play the lead on the keys and a
 tired jazz band follows you: it hears which chord your notes imply and the comp, bass and drums move with it

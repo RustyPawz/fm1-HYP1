@@ -123,7 +123,6 @@ a.kofi { display: inline-flex; align-items: center; gap: .4em; background: var(-
 <main>
 <header class="site"><a class="home" href="./"><img class="panda" src="img/panda.png" width="64" height="50" alt="">ACD-1<span class="exp">Experimental</span></a>
   <nav><a href="emu/">Emulator</a><a href="install/">Install</a><a href="manual/">Manual</a><a href="__REPO__">Source</a><a class="yt" href="https://www.youtube.com/@RedtailWorks">YouTube</a><a href="https://www.redtail.works">RedtailWorks</a></nav></header>
-<div class="expnote"><b>Experimental.</b> ACD-1 is new: built and tested in the simulator and in the emulator here, not yet on a real FM-1. Install it at your own risk; HYP-1, or M-VAVE's own firmware, goes back on the same way.</div>
 <img class="hero" src="img/acd-hero.png" width="1600" height="1161" alt="An M-VAVE FM-1 running ACD-1: three lanes of sixteen steps on an acid-yellow screen, bass, lead and pad, the step playing marked, the bass's filter on the knobs below.">
 <p class="lede"><b>ACD-1</b> turns the M-VAVE FM-1 into a <b>live acid box</b>. An acid bass, a lead and a pad, each
 with its own <b>16-step sequencer</b> and <b>ten banks</b> of sequences. Switch banks on the fly (the change lands at the end

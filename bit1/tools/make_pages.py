@@ -123,7 +123,6 @@ a.kofi { display: inline-flex; align-items: center; gap: .4em; background: var(-
 <main>
 <header class="site"><a class="home" href="./"><img class="panda" src="img/panda.png" width="64" height="50" alt="">BIT-1<span class="exp">Experimental</span></a>
   <nav><a href="emu/">Emulator</a><a href="voices/">Voices</a><a href="install/">Install</a><a href="manual/">Manual</a><a href="__REPO__">Source</a><a class="yt" href="https://www.youtube.com/@RedtailWorks">YouTube</a><a href="https://www.redtail.works">RedtailWorks</a></nav></header>
-<div class="expnote"><b>Experimental.</b> BIT-1 is new: built and tested in the simulator and in the emulator here, not yet on a real FM-1. Install it at your own risk; HYP-1, or M-VAVE's own firmware, goes back on the same way.</div>
 <img class="hero" src="img/bit-hero.png" width="1600" height="1161" alt="An M-VAVE FM-1 running BIT-1: a tracker's grid of six tracks, notes and effects, the row playing lit in yellow, the cell's Note, Effect, Value and Pattern below it.">
 <p class="lede"><b>BIT-1</b> turns the M-VAVE FM-1 into a <b>generative 8-bit tracker</b>. Six tracks of sixteen rows,
 a note, a volume and two effects a cell, played by chip voices: an NES-style pulse and stepped triangle, Game Boy-style 4-bit

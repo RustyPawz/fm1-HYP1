@@ -123,7 +123,6 @@ a.kofi { display: inline-flex; align-items: center; gap: .4em; background: var(-
 <main>
 <header class="site"><a class="home" href="./"><img class="panda" src="img/panda.png" width="64" height="50" alt="">GRAV-1<span class="exp">Experimental</span></a>
   <nav><a href="emu/">Emulator</a><a href="install/">Install</a><a href="manual/">Manual</a><a href="__REPO__">Source</a><a class="yt" href="https://www.youtube.com/@RedtailWorks">YouTube</a><a href="https://www.redtail.works">RedtailWorks</a></nav></header>
-<div class="expnote"><b>Experimental.</b> GRAV-1 is new: built and tested in the simulator and in the emulator here, not yet on a real FM-1. Install it at your own risk; HYP-1, or M-VAVE's own firmware, goes back on the same way.</div>
 <img class="hero" src="img/grav-hero.png" width="1600" height="1161" alt="An M-VAVE FM-1 running GRAV-1: a gold star with six planets on their orbits, the System page's Planets, Tempo, Wander and Phrase below it.">
 <p class="lede"><b>GRAV-1</b> turns the M-VAVE FM-1 into a small solar system that plays slow, dark, spacey ambient.
 A star in the middle hisses and roars in coloured noise. Up to six planets orbit it, each a voice that plays a short

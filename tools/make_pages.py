@@ -148,14 +148,10 @@ the whole performance into your DAW.</p>
 </nav>
 
 <aside class="notice" aria-label="Update: newer FM-1s">
-  <h3>Update: newer FM-1s, and testers wanted</h3>
+  <h3>Update: newer FM-1s</h3>
   <p>Recently sold FM-1s have a different flash chip. On those, HYP-1 before 1.5.63 could not save and could not
   be updated or replaced. <b>From 1.5.63 on, HYP-1 accepts both chips</b>, and M-VAVE's updater, M-UPGRADE 3.11,
   finds it again.</p>
-  <p>It runs well on an earlier FM-1, but <b>it has not been tested on a newer one yet</b>. If you have a recently
-  bought FM-1 and try this version, please say how it went (does it save, does the installer run a second time):
-  on <a href="__REPO__/issues/11">the issue on GitHub</a>, or by email to
-  <a href="mailto:itsme@redtail.works">itsme@redtail.works</a>.</p>
   <p>A newer FM-1 stuck on 1.5.62 or earlier can't take this update over USB:
   <a href="__REPO__/issues/11">the same issue</a> describes the way out.</p>
 </aside>
@@ -256,10 +252,7 @@ INSTALL_STYLE = """<style>
 """
 INSTALL_NOTE = """  <div class="hyp-note" role="note">
   <p><b>Newer FM-1s:</b> from version 1.5.63 on, this firmware works with the flash chip in recently sold
-  FM-1s (earlier versions could not save or be updated on them). It has not been tested on one yet. If you try it
-  on a recently bought FM-1, please say how it went: on
-  <a href="https://github.com/RustyPawz/fm1-HYP1/issues/11" target="_blank" rel="noopener">GitHub</a> or by email to
-  <a href="mailto:itsme@redtail.works">itsme@redtail.works</a>.</p>
+  FM-1s (earlier versions could not save or be updated on them).</p>
   </div>
 """
 

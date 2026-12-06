@@ -5,10 +5,6 @@ that light and water build; when a leaf's charge is full, it fires a note. A ste
 day turns, rain comes and goes, the wind picks up, and the plant answers all of it: busy at noon, sparse at
 night, wilting in a drought, shaking in a gale. A RedtailWorks project, alongside HYP-1 in this repository.
 
-> **Experimental.** Built and tested in the simulator and the browser emulator, not yet on a real FM-1.
-> Versions are 0.x until it has been. Install it at your own risk; HYP-1 or M-VAVE's firmware goes back on
-> the same way.
-
 ![ECO-1 on the FM-1](docs/img/eco-hero.png)
 
 ![The eight plants](docs/img/eco-plants.png)

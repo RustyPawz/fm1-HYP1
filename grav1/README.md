@@ -6,10 +6,6 @@ a short phrase round its orbit, warm and dry near the star, cold and wet far out
 years (and, by Kepler, how close they orbit), larger planets swell smaller ones as they pass, and dust
 clouds, asteroids and comets drift through. A RedtailWorks project, alongside HYP-1 in this repository.
 
-> **Experimental.** Built and tested in the simulator and the browser emulator, not yet on a real FM-1.
-> Versions are 0.x until it has been. Install it at your own risk; HYP-1 or M-VAVE's firmware goes back on
-> the same way.
-
 ![GRAV-1 on the FM-1](docs/img/grav-hero.png)
 
 ![The ten systems](docs/img/grav-systems.png)

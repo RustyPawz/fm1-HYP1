@@ -11,9 +11,7 @@ played on NES, Game Boy or SID voices.
 
 This manual covers CTY-1 version 0.1.0.
 
-> **Experimental.** CTY-1 is new: it has been built and tested in the simulator and the browser emulator,
-> not yet on a real FM-1. Install it at your own risk; HYP-1, or M-VAVE's own firmware, goes back on the
-> same way.
+> **On the FM-1:** CTY-1 works on the FM-1, but you may hear some audio stutter at times.
 
 ![CTY-1 on the FM-1: a city on the plains](img/cty-hero.png)
 

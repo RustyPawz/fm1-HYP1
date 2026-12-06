@@ -11,10 +11,6 @@ Grow writes one in eight chip styles, a whole song of up to 32 positions around 
 song from nothing (its sounds, ROM voices among them, its key, its parts and steps, its form).
 A RedtailWorks project, alongside HYP-1 in this repository.
 
-> **Experimental.** Built and tested in the simulator and the browser emulator, not yet on a real FM-1.
-> Versions are 0.x until it has been. Install it at your own risk; HYP-1 or M-VAVE's firmware goes back on
-> the same way.
-
 | | |
 |---|---|
 | ![The Pattern page, Overworld playing](docs/img/bit-screen-playing.png) | ![Writing with REC on](docs/img/bit-screen-rec.png) |

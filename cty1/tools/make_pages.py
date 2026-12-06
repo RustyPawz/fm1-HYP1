@@ -123,7 +123,7 @@ a.kofi { display: inline-flex; align-items: center; gap: .4em; background: var(-
 <main>
 <header class="site"><a class="home" href="./"><img class="panda" src="img/panda.png" width="64" height="50" alt="">CTY-1<span class="exp">Experimental</span></a>
   <nav><a href="emu/">Emulator</a><a href="install/">Install</a><a href="manual/">Manual</a><a href="__REPO__">Source</a><a class="yt" href="https://www.youtube.com/@RedtailWorks">YouTube</a><a href="https://www.redtail.works">RedtailWorks</a></nav></header>
-<div class="expnote"><b>Experimental.</b> CTY-1 is new: built and tested in the simulator and in the emulator here, not yet on a real FM-1. Install it at your own risk; HYP-1, or M-VAVE's own firmware, goes back on the same way.</div>
+<div class="expnote"><b>On the FM-1:</b> CTY-1 works on the FM-1, but you may hear some audio stutter at times.</div>
 <img class="hero" src="img/cty-hero.png" width="1600" height="1161" alt="An M-VAVE FM-1 running CTY-1: a pixel city seen from above, roads, a river and houses, the City page's Speed, Traffic, People and Chats below it.">
 <p class="lede"><b>CTY-1</b> turns the M-VAVE FM-1 into a small city that builds itself and plays a generative chiptune.
 Every time you switch it on it founds a new town on new land: forest, desert, alpine valley, volcano isles, plains, beach

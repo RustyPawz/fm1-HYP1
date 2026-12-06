@@ -16,9 +16,7 @@ one by one; festivals and meteor showers; and very rarely a UFO comes. Behind SE
 fire truck, the police car or the ambulance to one call after another. All of it plays on NES, Game Boy or SID voices.
 A RedtailWorks project, alongside HYP-1 in this repository.
 
-> **Experimental.** Built and tested in the simulator and the browser emulator, not yet on a real FM-1.
-> Versions are 0.x until it has been. Install it at your own risk; HYP-1 or M-VAVE's firmware goes back on
-> the same way.
+> **On the FM-1:** CTY-1 works on the FM-1, but you may hear some audio stutter at times.
 
 ![CTY-1 on the FM-1](docs/img/cty-hero.png)
 

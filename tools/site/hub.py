@@ -201,7 +201,7 @@ __CARDS__
   <p><b>All seven are free.</b> If they're useful to you, a coffee keeps new firmware coming, and the videos too.</p>
   <a class="kofi" href="https://ko-fi.com/redtailworks">__KOFI__Support on Ko-fi</a>
 </div>
-<p class="small">The experimental firmwares are built and tested in the simulator and the browser emulator, not yet on every FM-1; they're numbered 0.x until they have been. HYP-1 grew from <a href="https://github.com/charlesvestal/fm1-amb">AMB-1</a> by Charles Vestal. Installing is at your own risk.</p>
+<p class="small">The experimental firmwares are tested on the FM-1; they're numbered 0.x. HYP-1 grew from <a href="https://github.com/charlesvestal/fm1-amb">AMB-1</a> by Charles Vestal. Installing is at your own risk.</p>
 
 <footer><a class="rw" href="https://www.redtail.works"><img class="panda" src="img/panda.png" width="48" height="38" alt=""><span>REDTAIL</span><span>WORKS</span></a>
   <span class="small">FM-1 firmware by RedtailWorks &middot; <a href="https://www.redtail.works">www.redtail.works</a> &middot; <a class="yt" href="https://www.youtube.com/@RedtailWorks">YouTube</a> &middot; <a href="https://ko-fi.com/redtailworks">Ko-fi</a> &middot; <a href="__REPO__">source on GitHub</a></span></footer>

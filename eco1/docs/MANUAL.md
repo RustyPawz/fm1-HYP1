@@ -7,10 +7,6 @@ at noon, sparse at night, wilting in a drought, shaking in a gale. You don't pla
 
 This manual covers ECO-1 version 0.1.0.
 
-> **Experimental.** ECO-1 is new: it has been built and tested in the simulator and the browser
-> emulator, not yet on a real FM-1. Install it at your own risk; HYP-1, or M-VAVE's own firmware, goes
-> back on the same way.
-
 ![ECO-1 on the FM-1: a fern on a forest floor, mid-morning](img/eco-hero.png)
 
 ---

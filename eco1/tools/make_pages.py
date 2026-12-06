@@ -123,7 +123,6 @@ a.kofi { display: inline-flex; align-items: center; gap: .4em; background: var(-
 <main>
 <header class="site"><a class="home" href="./"><img class="panda" src="img/panda.png" width="64" height="50" alt="">ECO-1<span class="exp">Experimental</span></a>
   <nav><a href="emu/">Emulator</a><a href="install/">Install</a><a href="manual/">Manual</a><a href="__REPO__">Source</a><a class="yt" href="https://www.youtube.com/@RedtailWorks">YouTube</a><a href="https://www.redtail.works">RedtailWorks</a></nav></header>
-<div class="expnote"><b>Experimental.</b> ECO-1 is new: built and tested in the simulator and in the emulator here, not yet on a real FM-1. Install it at your own risk; HYP-1, or M-VAVE's own firmware, goes back on the same way.</div>
 <img class="hero" src="img/eco-hero.png" width="1600" height="1161" alt="An M-VAVE FM-1 running ECO-1: a fern on a forest floor in the morning, the Plant page's Light, Day, Warmth and Spread below it.">
 <p class="lede"><b>ECO-1</b> turns the M-VAVE FM-1 into a small plant that plays music. Each of its three leaves
 holds a charge that light and water build; when it's full, the leaf fires a note. A stem drones beneath.

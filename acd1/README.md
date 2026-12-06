@@ -1,11 +1,11 @@
-# ACD-1 for the M-VAVE FM-1 (in development)
+# ACD-1 for the M-VAVE FM-1
 
-ACD-1 (working name) will turn the M-VAVE FM-1 into a live acid box: an acid bass, a lead and a pad, each with
+ACD-1 turns the M-VAVE FM-1 into a live acid box: an acid bass, a lead and a pad, each with
 its own 16-step sequencer and ten banks of sequences, chained or switched on the fly, voices linked so one bank
 change moves several, octave shifts while it plays, any voice played from the keys, and every sound shaped live.
 The plan is in [docs/PLAN.md](docs/PLAN.md).
 
-**Not ready to install.** It has run in the simulator only, not yet on an FM-1. What's in it:
+Tested on the FM-1. Try it, install it and read the manual at <https://rustypawz.github.io/fm1-HYP1/acd/>. What's in it:
 
 - `firmware/src/dsp/acd.c`: the engine (sequencer, voices, keys, MIDI, clock, delay, reverb, master, sets), on
   `acdseq.c` (the sequencer), `acid.c` (the acid bass), `lead.c` and `pad.c` (shared pieces in `vox.h`).

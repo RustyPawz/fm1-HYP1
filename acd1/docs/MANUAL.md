@@ -7,10 +7,6 @@ squelches. Take a voice off its sequence and the keys play it over the others.
 
 This manual covers ACD-1 version 0.1.0.
 
-> **Experimental.** ACD-1 is new: it has been built and tested in the simulator and the browser emulator,
-> not yet on a real FM-1. Install it at your own risk; HYP-1, or M-VAVE's own firmware, goes back on the
-> same way.
-
 ![ACD-1 on the FM-1: Sunburst playing](img/acd-hero.png)
 
 ---

@@ -6,7 +6,7 @@ playing and the band carries on by itself, and after a while a ghost takes the l
 voice replies to your phrases. Under it all, DUST: vinyl crackle, cassette hiss, reel-to-reel haze or radio
 static, plus a granular smear of the music itself. A RedtailWorks project, alongside HYP-1.
 
-> **Experimental.** Built and tested in the simulator and the browser emulator, not yet on a real FM-1.
+> **On the FM-1:** LOF-1 works on the FM-1, but you may hear some audio stutter at times.
 
 - **Try it:** <https://rustypawz.github.io/fm1-HYP1/lof/emu/> (the same code, in the browser)
 - **Install:** <https://rustypawz.github.io/fm1-HYP1/lof/install/> (Chrome or Edge, USB)

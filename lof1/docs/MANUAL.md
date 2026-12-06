@@ -8,9 +8,7 @@ drifts off the station.
 
 This manual covers LOF-1 version 0.1.0.
 
-> **Experimental.** LOF-1 is new: it has been built and tested in the simulator and the browser
-> emulator, not yet on a real FM-1. Install it at your own risk; HYP-1, or M-VAVE's own firmware, goes
-> back on the same way.
+> **On the FM-1:** LOF-1 works on the FM-1, but you may hear some audio stutter at times.
 
 ![LOF-1 on the FM-1: a record turning, the band following you](img/lof-hero.png)
 

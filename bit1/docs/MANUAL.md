@@ -10,10 +10,6 @@ counter-line, drums.
 
 This manual covers BIT-1 version 0.1.0.
 
-> **Experimental.** BIT-1 is new: it has been built and tested in the simulator and the browser emulator,
-> not yet on a real FM-1. Install it at your own risk; HYP-1, or M-VAVE's own firmware, goes back on the
-> same way.
-
 ![BIT-1 on the FM-1: Overworld playing](img/bit-hero.png)
 
 ---
