@@ -1,0 +1,41 @@
+# RTM-8 sets: an edit saved survives a reboot; another set (a second turn drops changes unsaved); the theme
+# (the device's) saved too; SAVE held on Setup brings the set back as it came; the boot cards
+spin K4 -10
+expect dirty 1
+tap GLO
+spin K1 1
+expect set 0
+spin K1 1
+expect set 1
+expect dirty 0
+spin K1 -1
+expect set 0
+spin K2 2
+tap HOME
+spin K4 -20
+expect par13 65
+tap SAVE
+expect dirty 0
+expect store_writes 2
+reboot
+wait 300
+expect set 0
+expect par76 2
+expect par13 65
+expect playing 1
+tap GLO
+press SAVE
+wait 1700
+release SAVE
+expect dirty 1
+expect par13 85
+splash 3200
+reboot
+wait 1000
+wait 120
+shot splash_panda.png
+wait 1500
+wait 120
+shot splash_card.png
+wait 1000
+expect playing 1

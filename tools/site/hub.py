@@ -61,6 +61,11 @@ FIRMWARES = [
      "A live acid box",
      "An acid bass, a lead and a pad, each with a 16-step sequencer and ten banks. Switch banks on the fly, chain "
      "and link them, shift octaves and twist the filter while it squelches; play any voice from the keys."),
+    ("rtm", "RTM-8", "#ff6028", "Experimental", "rtm/img/rtm-device.png",
+     "the FM-1 running RTM-8: eight rows of steps, kick, snare, hats, clap, perc, bass and accent, the step playing lit",
+     "A drum and bass box",
+     "Six analog-style drums and an acid bass line: white keys are the steps, black keys the track. Sixteen "
+     "patterns of up to 32 steps, sub-steps, chance, mutes, fills, a step loop and a song chain."),
 ]
 
 PAGE = """<!doctype html>
@@ -69,10 +74,10 @@ PAGE = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FM-1 firmware by RedtailWorks</title>
-<meta name="description" content="Seven free, open-source firmwares for the M-VAVE FM-1: HYP-1, LOF-1, ECO-1, GRAV-1, CTY-1, BIT-1 and ACD-1. By RedtailWorks.">
+<meta name="description" content="Eight free, open-source firmwares for the M-VAVE FM-1: HYP-1, LOF-1, ECO-1, GRAV-1, CTY-1, BIT-1, ACD-1 and RTM-8. By RedtailWorks.">
 <meta name="theme-color" content="#141318">
 <link rel="icon" type="image/png" href="img/favicon.png">
-<meta property="og:title" content="Seven firmwares for the M-VAVE FM-1, by RedtailWorks">
+<meta property="og:title" content="Eight firmwares for the M-VAVE FM-1, by RedtailWorks">
 <meta property="og:image" content="img/fw-scene.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -170,7 +175,7 @@ a.unbrick u { color: var(--ink); text-decoration-color: #7dd87d; }
 <section class="intro">
   <img src="img/fw-scene.png" width="2000" height="2000" alt="Four M-VAVE FM-1s on a dark desk, each running a RedtailWorks firmware: HYP-1 with purple keys, LOF-1 with peach keys and a turning record, ECO-1 with green keys and a fern, GRAV-1 with gold keys and a star and its planets.">
   <div>
-    <h1>Seven firmwares for the <em>M&#8209;VAVE FM&#8209;1</em></h1>
+    <h1>Eight firmwares for the <em>M&#8209;VAVE FM&#8209;1</em></h1>
     <p class="lede">Generative music machines that turn the FM-1 into something new each time you install one: hypnotic techno, a lofi band, a plant, a solar system, an acid box.</p>
     <p>All free and open source. Try any of them in your browser first, then install from Chrome or Edge with the FM-1 plugged in; the installer can always put M-VAVE's own firmware back.</p>
     <div class="pick"><label for="fw-pick">Go to</label>
@@ -207,7 +212,7 @@ __CARDS__
   <span><b>OPEN-1</b> <em>Ideas phase</em><br>An idea for an open-firmware synth under $200: 27 keys, 16 pads, 16 buttons, audio in and out, and a microSD library of firmware. Goals, target specs, the pitch video and the build log. <u>Follow along</u></span></a>
 
 <div class="support">
-  <p><b>All seven are free.</b> If they're useful to you, a coffee keeps new firmware coming, and the videos too.</p>
+  <p><b>All eight are free.</b> If they're useful to you, a coffee keeps new firmware coming, and the videos too.</p>
   <a class="kofi" href="https://ko-fi.com/redtailworks">__KOFI__Support on Ko-fi</a>
 </div>
 <p class="small">The experimental firmwares are tested on the FM-1; they're numbered 0.x. HYP-1 grew from <a href="https://github.com/charlesvestal/fm1-amb">AMB-1</a> by Charles Vestal. Installing is at your own risk.</p>

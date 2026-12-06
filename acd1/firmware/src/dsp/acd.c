@@ -44,7 +44,7 @@ static const ac_param_t PARAMS[P_NPARAMS] = {
     VOX(10, 5, 0, KM_TRANSPOSE), VOX(30, 25, 15, KM_PLAY), VOX(25, 40, 0, KM_PLAY),
     /* the device */
     { "Tune", -50, 50, 0 }, { "Sync", 0, 1, 1 }, { "MIDI Out", 0, 3, AC_MIDI_BOTH }, { "Channel", 0, 13, 0 },
-    { "Theme", 0, AC_NTHEMES - 1, TH_YELLOW }, { "Lights", 0, 1, 1 },
+    { "Theme", 0, AC_NTHEMES - 1, TH_YELLOW }, { "Lights", 0, 1, 1 }, { "Duo", 0, 2, AC_DUO_OFF },
 };
 
 const ac_param_t *ac_param_info(int i) { return (i >= 0 && i < P_NPARAMS) ? &PARAMS[i] : &PARAMS[0]; }
@@ -138,6 +138,7 @@ void ac_param_text(int i, int v, char *b)
     case P_MCH: itoa_s(v + 1, b); break;
     case P_THEME: cpy(b, AC_THEME_NAME[(unsigned)v < AC_NTHEMES ? v : 0]); break;
     case P_LEDS: cpy(b, v ? "On" : "Off"); break;
+    case P_DUO: cpy(b, v == AC_DUO_LEAD ? "Lead" : v == AC_DUO_FOLLOW ? "Follow" : "Off"); break;
     default: itoa_s(v, b); break;
     }
 }
@@ -189,7 +190,7 @@ int ac_page_param(int v, int page, int k)
 
 /* ------------------------------------------------------------ commands --- */
 enum { C_SET, C_RELOAD, C_PLAY, C_STOP, C_KEY_ON, C_KEY_OFF, C_PICK, C_CHAIN, C_OCT, C_SEQ, C_MUTE, C_PANIC,
-       C_REMOTE, C_CLOCK };
+       C_REMOTE, C_CLOCK, C_DUO, C_HEAT };
 #define QN 256u
 static uint32_t q[QN];
 static volatile uint32_t q_w, q_r;
@@ -215,6 +216,8 @@ void ac_mute(int v, int on) { post(C_MUTE, v, on); }
 void ac_panic(void) { post(C_PANIC, 0, 0); }
 void ac_remote(int on) { post(C_REMOTE, on, 0); }
 void ac_clock(int msg) { post(C_CLOCK, msg, 0); }
+void ac_duo(int cc, int v) { post(C_DUO, cc, v); }
+void ac_heat(int h) { post(C_HEAT, h, 0); }
 
 /* -------------------------------------------------------------- state --- */
 ac_set_t ac_set AC_POOL;
@@ -395,17 +398,28 @@ static void dj_set(int v)
         dj_fc_t = 20.0f * fm_exp2f((float)v * 0.075f);            /* 100: about 3.6 kHz */
 }
 
+/* the bass's filter: the Filter page's Cutoff and Resonance, opened further by the game's heat */
+static float heat;
+volatile uint8_t ac_duo_peer, ac_duo_root, ac_duo_section, ac_duo_fill;
+volatile uint32_t ac_duo_heard, ac_duo_sections, ac_duo_fills;
+static void bass_filter(void)
+{
+    float c = pct(par[P_B_CUT]) + heat * 0.32f, r = pct(par[P_B_RES]) + heat * 0.22f;
+    bass.cutoff = c > 1.0f ? 1.0f : c;
+    bass.reso = r > 0.96f ? 0.96f : r;
+}
+
 /* ------------------------------------------------------------ MIDI --- */
 static void midi_note(int v, int on, int n, int vel)
 {
-    if (remote || !(par[P_MIDI] == AC_MIDI_NOTES || par[P_MIDI] == AC_MIDI_BOTH))
+    if (remote || par[P_DUO] == AC_DUO_LEAD || !(par[P_MIDI] == AC_MIDI_NOTES || par[P_MIDI] == AC_MIDI_BOTH))
         return;
     ac_midi_out((on ? 0x90u : 0x80u) | (uint32_t)((par[P_MCH] + v) & 15), (uint32_t)n & 127u,
                 on ? (uint32_t)vel : 0u);
 }
 static void midi_rt(uint32_t st)
 {
-    if (!remote && (par[P_MIDI] == AC_MIDI_CLOCK || par[P_MIDI] == AC_MIDI_BOTH))
+    if (!remote && (par[P_MIDI] == AC_MIDI_CLOCK || par[P_MIDI] == AC_MIDI_BOTH || par[P_DUO] == AC_DUO_LEAD))
         ac_midi_out(st, 0, 0);
 }
 
@@ -609,8 +623,7 @@ static void apply(int p, int v)
         drive_n = 1.0f / (1.0f + pct(v) * 2.0f);
         break;
     case P_DJ: dj_set(v); break;
-    case P_B_CUT: bass.cutoff = pct(v); break;
-    case P_B_RES: bass.reso = pct(v); break;
+    case P_B_CUT: case P_B_RES: bass_filter(); break;
     case P_B_ENV: bass.envmod = pct(v); break;
     case P_B_DEC: bass.decay = pct(v); break;
     case P_B_ACC: bass.accent = pct(v); break;
@@ -743,9 +756,17 @@ static void drain(void)
             if (remote)
                 all_quiet(), ac_playing = 0;
             break;
+        case C_DUO:
+            if (!remote && par[P_DUO] == AC_DUO_LEAD)
+                ac_midi_out(0xB0u | AC_DUO_CH, (uint32_t)a & 127u, (uint32_t)b & 127u);
+            break;
+        case C_HEAT:
+            heat = (float)(a < 0 ? 0 : a > 100 ? 100 : a) * 0.01f;
+            bass_filter();
+            break;
         case C_CLOCK:
-            if (!par[P_SYNC])
-                break;
+            if ((!par[P_SYNC] && par[P_DUO] != AC_DUO_FOLLOW) || par[P_DUO] == AC_DUO_LEAD)
+                break;                         /* the lead keeps its own time */
             ext_age = 0;
             if (a == AC_CLK_TICK) {
                 if (since_tick > 0u && since_tick < (uint32_t)AC_SR) {
@@ -794,7 +815,16 @@ void ac_midi_in(uint32_t st, uint32_t d1, uint32_t d2)
         ac_clock(AC_CLK_CONTINUE);
     else if (st == 0xFCu)
         ac_clock(AC_CLK_STOP);
-    else if (v >= 0 && v < SQ_NVOICE && (type == 0x90u || type == 0x80u))
+    else if (ch == AC_DUO_CH && type == 0xB0u) {   /* kept whatever Duo says: the screen acts on them as the follow */
+        if (d1 == AC_CC_HELLO)
+            ac_duo_peer = (uint8_t)d2, ac_duo_heard++;
+        else if (d1 == AC_CC_ROOT)
+            ac_duo_root = (uint8_t)(d2 % 12u), ac_duo_heard++;
+        else if (d1 == AC_CC_SECTION)
+            ac_duo_section = (uint8_t)d2, ac_duo_sections++;
+        else if (d1 == AC_CC_FILL)
+            ac_duo_fill = d2 >= 64u, ac_duo_fills++;
+    } else if (v >= 0 && v < SQ_NVOICE && (type == 0x90u || type == 0x80u))
         ac_key(v, (int)(d1 & 127u), type == 0x90u && d2 > 0u);
 }
 

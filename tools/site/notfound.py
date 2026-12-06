@@ -19,7 +19,7 @@ from pathlib import Path
 
 PRODUCTS = [("", "hyp1", "HYP-1", "hyp/"), ("lof/", "lof1", "LOF-1", "lof/"), ("eco/", "eco1", "ECO-1", "eco/"),
             ("grav/", "grav1", "GRAV-1", "grav/"), ("cty/", "cty1", "CTY-1", "cty/"), ("bit/", "bit1", "BIT-1", "bit/"),
-            ("acd/", "acd1", "ACD-1", "acd/")]
+            ("acd/", "acd1", "ACD-1", "acd/"), ("rtm/", "rtm8", "RTM-8", "rtm/")]
 
 PAGE = """<!doctype html>
 <html lang="en">
@@ -70,7 +70,7 @@ li a:hover { border-color: var(--orange); }
     return;
   }
   /* an old download: <folder>firmware/<anything>.fwsc -> that firmware's current file */
-  var m = rel.match(/^((?:lof|eco|grav|cty|bit|acd)\\/)?firmware\\/[^\\/]+\\.fwsc$/i);
+  var m = rel.match(/^((?:lof|eco|grav|cty|bit|acd|rtm)\\/)?firmware\\/[^\\/]+\\.fwsc$/i);
   if (m) {
     var f = LATEST[m[1] || ""];
     if (f) {

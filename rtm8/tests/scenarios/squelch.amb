@@ -1,0 +1,91 @@
+# SQUELCH, the mini rhythm game: SEL + HOME opens it over the groove playing; KNOB 1 the level, KNOB 2 the length;
+# a lane key starts; notes left alone are missed and the filter cools; played on time they are hits, the score
+# climbs and the heat opens the filter; at the end, the result; HOME back out. Then DUO: as the lead, who leads,
+# the key and each pattern picked go out on channel 15; as the follow, they come in and are obeyed.
+wait 1500
+expect playing 1
+press SEL
+tap HOME
+release SEL
+wait 100
+expect game 1
+wait 120
+shot squelch_title.png
+# Medium (KNOB 1); KNOB 2 to 8 bars and back to 4
+spin K1 1
+spin K2 1
+spin K2 -1
+wait 200
+tapkey w0
+wait 100
+expect game 2
+# no keys for two bars: misses, the heat falls to nothing
+wait 4000
+expect gmiss >4
+expect ghits 0
+expect gheat 0
+wait 60
+shot squelch_cold.png
+# HOME out, and in again: this time it plays itself
+tap HOME
+wait 100
+expect game 0
+press SEL
+tap HOME
+release SEL
+wait 100
+gauto 1
+wait 300
+expect game 2
+wait 3000
+expect ghits >8
+expect gmiss 0
+expect gheat >60
+wait 60
+shot squelch_play.png
+leds
+wait 6000
+expect game 3
+expect gscore >2000
+wait 200
+shot squelch_result.png
+gauto 0
+tap HOME
+wait 100
+expect game 0
+expect gheat 0
+# DUO: the lead (Setup, the device page, KNOB 4)
+tap GLO
+tap GLO
+spin K4 1
+expect par78 1
+wait 1200
+expect duo20 2
+expect duo21 9
+press SEL
+tapkey w2
+release SEL
+wait 50
+expect duo22 2
+key b9 down
+wait 50
+expect duo23 127
+key b9 up
+wait 50
+expect duo23 0
+wait 2500
+# the follow: messages from an ACD-1 leading
+spin K4 1
+expect par78 2
+wait 50
+midi BE 14 1
+midi BE 15 4
+wait 50
+expect par9 4
+midi BE 16 3
+wait 50
+expect queued 3
+wait 120
+shot duo_follow.png
+spin K4 -2
+expect par78 0

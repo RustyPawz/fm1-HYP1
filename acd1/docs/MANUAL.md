@@ -24,9 +24,11 @@ This manual covers ACD-1 version 0.1.0.
 9. Space
 10. Setup
 11. MIDI clock and your DAW
-12. Saving and the sets
-13. Troubleshooting
-14. Credits
+12. Duo: with RTM-8
+13. SQUELCH: the rhythm game
+14. Saving and the sets
+15. Troubleshooting
+16. Credits
 
 ---
 
@@ -88,6 +90,7 @@ Hold any button for a second and a card says what it does.
 | KNOB 1–4 | The page's four values. On Live: the cursor voice's filter |
 | SAVE | Save the set (and the device's settings). Held 1.5 s on Setup: the set as it came |
 | SEL + GLO | Remote: the FM-1's panel plays ACD-1 in the browser emulator |
+| SEL + HOME | SQUELCH, the rhythm game |
 
 The FM-1 has 27 keys, F3 to G5; sixteen of them are white, enough for banks 1–10.
 
@@ -246,7 +249,7 @@ in the middle. The key and scale are what Roll writes in.
 
 GLO. **Setup**: KNOB 1 the **set** (five), KNOB 2 the **theme**, KNOB 3 the key **lights**, KNOB 4 **MIDI out**
 (Off, Notes, Clock, Both). GLO again, **Device**: KNOB 1 the MIDI **channel**, KNOB 2 **tune** (±50 cents),
-KNOB 3 **sync** (Free, or Clock: follow MIDI clock in).
+KNOB 3 **sync** (Free, or Clock: follow MIDI clock in), KNOB 4 **Duo** (Off, Lead, Follow: playing with RTM-8).
 
 ![The five themes](img/acd-themes.png)
 
@@ -271,7 +274,47 @@ it.
 
 ---
 
-## 12. Saving and the sets
+## 12. Duo: with RTM-8
+
+ACD-1 and RTM-8 are made to play together. One leads, the other follows: Setup, GLO again for the
+Device page, **KNOB 4 Duo**: **Lead** on one, **Follow** on the other (Off when you play alone).
+
+The **lead** sends its MIDI clock, START and STOP, and on MIDI channel 15: that it's leading, its key's root,
+and each bank (the bass's; its linked voices go with it) it picks (as it's picked, so both land at the end of the same bar). As the lead, it sends
+no notes (they would play the other's voices) and keeps its own time.
+
+The **follow** keeps time with the lead's clock (whatever Sync says), starts and stops with it, takes its root
+(so SEL + REC rolls lines in the same key), and picks the same number when the lead picks. The header says
+DUO and who it's following when the lead is first heard. A fill held on an RTM-8 lead leaves ACD-1 as it is.
+
+**Connecting them.** The FM-1's TRS jack is MIDI in only, and its MIDI out is USB only, so two FM-1s need
+something between them:
+
+- **A computer:** both on USB; in a DAW, or any MIDI router, send the lead's MIDI out to the follower's in.
+- **A USB-MIDI host box** (CME, Kenton and the like): the lead's USB into the box, the box's TRS MIDI out into
+  the follower's TRS jack. No computer.
+- **Two emulators:** open the ACD-1 and RTM-8 emulators in two tabs of one browser and tick "Link with
+  RTM-8 in another tab" on both.
+
+---
+
+## 13. SQUELCH: the rhythm game
+
+**SEL + HOME** from any page. The groove keeps playing as it was; the line the cursor voice plays (ALGORITHM picks it first), each note in a lane by its pitch, the lowest on the left, falls down four lanes toward a
+line, in time with the music. Press the lane's key as each note reaches the line: **white keys 1–4**, or
+**9–12** for the other hand. The lane keys light as their notes arrive.
+
+- **PERFECT** within 50 ms, **GOOD** within 110; a combo multiplies the score, up to ×4.
+- Every hit opens the bass's filter a little further, every miss closes it: play well and it squelches. The
+  SQUELCH bar and the smiley show how hot it is. (The filter goes back to how it was when you leave.)
+- On the title: **KNOB 1** the level (Easy: the beats; Medium: the eighths; Hard: every note), **KNOB 2** the
+  length (4, 8 or 16 bars). A lane key starts.
+- At the end, the score, the hits and misses and the top combo: ACID!, SQUELCHY, WARM, LUKEWARM or COLD. The
+  best score of each level is kept until the power goes off. **HOME** leaves.
+
+---
+
+## 14. Saving and the sets
 
 A **set** is a whole jam: the three voices' ten banks, their chains and links, their sounds, the tempo, the
 swing, the space and the key.
@@ -296,7 +339,7 @@ came (SAVE again to keep that).
 
 ---
 
-## 13. Troubleshooting
+## 15. Troubleshooting
 
 - **No sound:** turn MASTER up; check PLAY is lit; check the voice's Level and that it isn't muted (hold FX).
 - **A bank change doesn't happen:** it waits for the end of the bank playing (the number blinks). Hold SEL for
@@ -311,7 +354,7 @@ came (SAVE again to keep that).
 
 ---
 
-## 14. Credits
+## 16. Credits
 
 ACD-1 is a RedtailWorks project. It's a fork of [AMB-1](https://github.com/charlesvestal/fm1-amb) by Charles
 Vestal, by way of HYP-1 and BIT-1. It is inspired by the classic acid bass workflow and is not affiliated with,

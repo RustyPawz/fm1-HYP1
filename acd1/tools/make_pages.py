@@ -143,6 +143,7 @@ from the keys over the others.</p>
   <div class="card"><h3>Chains and links</h3><p>A chain plays banks in order, each up to eight times. <b>Link</b> voices into a group and a bank change on one moves them all, each to its own bank if you map it; a chain on a linked voice runs the whole group, a song in sections.</p></div>
   <div class="card"><h3>Write it, or roll it</h3><p><b>REC</b> on the Bank page: the keys write the steps, as it plays or stopped; the knobs set the gate, accent, slide and octave. <b>SEL + REC</b> rolls a fresh acid line in the set's key and scale, accents and slides where acid lines have them.</p></div>
   <div class="card"><h3>Space</h3><p>A ping-pong delay in time with the tempo, a plate reverb, a master drive and a DJ filter on one knob (low cut one way, high cut the other) for the drops. Swing, and the set's key and scale.</p></div>
+  <div class="card"><h3>Duo, and SQUELCH</h3><p>Made to play with <b>RTM-8</b>: set Duo to Lead on one and Follow on the other, and they keep time, start and stop together, share the key and change banks on the same bar (over MIDI: a computer between them, a USB-MIDI host box, or two emulator tabs). <b>SEL + HOME</b> opens <b>SQUELCH</b>, a rhythm game over the groove playing: the line playing falls to a line, you hit the keys on time, and every hit opens the bass's filter further.</p></div>
 </div>
 <h2>Five sets</h2>
 <figure><img src="img/acd-sets.png" width="2544" height="700" alt="Five ACD-1 Live screens: Sunburst, Phosphor, Ultraviolet, Cobalt and Ember, each in its own theme."></figure>

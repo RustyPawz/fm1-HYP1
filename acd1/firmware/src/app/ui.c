@@ -177,7 +177,7 @@ static int view_knob(int i)
 {
     static const int BANK_K[2][4] = {{K_NOTE, K_GATE, K_FLAG, K_SOCT}, {K_LEN, K_TIME, K_EBANK, P_SWING}};
     static const int CHAIN_K[2][4] = {{K_CBANK, K_CREPS, K_CHON, K_LINK}, {K_MSCENE, K_MAP, K_NONE, K_NONE}};
-    static const int SETUP_K[SETUP_PAGES][4] = {{K_SET, P_THEME, P_LEDS, P_MIDI}, {P_MCH, P_TUNE, P_SYNC, K_NONE}};
+    static const int SETUP_K[SETUP_PAGES][4] = {{K_SET, P_THEME, P_LEDS, P_MIDI}, {P_MCH, P_TUNE, P_SYNC, P_DUO}};
     int v = ui.voice, p = -1;
     i &= 3;
     switch (ui.view) {
@@ -552,6 +552,7 @@ static void set_mutes(uint32_t m)
         ac_mute(v, ui.mutes >> v & 1u);
 }
 
+static void gm_open(void);
 static void button(int b, int shift)
 {
     int v = ui.voice, i;
@@ -568,6 +569,11 @@ static void button(int b, int shift)
     if (b == B_GLO && ui.view == V_SETUP) {
         ui.setpage = (uint8_t)((ui.setpage + 1) % SETUP_PAGES);
         set_view(V_SETUP);
+        return;
+    }
+    if (b == B_HOME && shift) {                  /* SEL + HOME: SQUELCH */
+        ui.btn_used |= 1u << B_SEL;
+        gm_open();
         return;
     }
     for (i = 0; i < NVIEWS; i++)
@@ -732,6 +738,8 @@ static void midi_in(void)
         uint32_t st = (pkt >> 8) & 0xFFu, n = (pkt >> 16) & 0x7Fu, vel = pkt >> 24;
         if (st == 0xF8u || st == 0xFAu || st == 0xFBu || st == 0xFCu) {
             ac_clock(st == 0xF8u ? AC_CLK_TICK : st == 0xFAu ? AC_CLK_START : st == 0xFBu ? AC_CLK_CONTINUE : AC_CLK_STOP);
+        } else if (st == (0xB0u | AC_DUO_CH)) {  /* the other box, in a Duo */
+            ac_midi_in(st, n, vel);
         } else if ((st & 0xF0u) == 0x90u && vel) {   /* a voice's channel plays it; any other, the cursor's */
             int v = (int)(((st & 15u) - (uint32_t)par_get(P_MCH) + 16u) & 15u);
             note_on(v < SQ_NVOICE ? v : ui.voice, (int)n, 0, 0);
@@ -1643,12 +1651,12 @@ static int help_lines(int b, const char *l[HELP_LINES])
     int n = 0;
 #define L(t) (l[n++] = (t))
     switch (b) {
-    case B_HOME: L("LIVE: THE THREE VOICES"); L("ALGORITHM THE VOICE"); L("PRESETS ITS BANK, SELECT"); L("THE TEMPO"); break;
+    case B_HOME: L("LIVE: THE THREE VOICES"); L("ALGORITHM THE VOICE"); L("PRESETS ITS BANK"); L("SEL + HOME: SQUELCH GAME"); break;
     case B_SEQ: L("THE BANK: SELECT THE STEP,"); L("KNOBS NOTE, GATE, ACCENT"); L("AND SLIDE, OCTAVE; SEL +"); L("KNOBS: LENGTH, TIME, BANK"); break;
     case B_ENV: L("THE VOICE'S SOUND"); L("AGAIN: ITS NEXT PAGE"); L("(FILTER, DRIVE, OSC,"); L("AMP, MOD, SENDS)"); break;
     case B_LFO: L("THE SPACE: DELAY,"); L("REVERB, DRIVE, DJ FILTER,"); L("SWING, THE KEY"); L("AGAIN: THE NEXT PAGE"); break;
     case B_ARP: L("THE CHAIN: EDIT ADDS"); L("THE BANK PLAYING, SEL +"); L("EDIT TAKES THE LAST OFF"); L("SEL + KNOBS: THE LINK'S MAP"); break;
-    case B_GLO: L("SETUP: SET, THEME, LIGHTS,"); L("MIDI OUT. AGAIN: CHANNEL,"); L("TUNE, SYNC"); L("SEL + GLO: REMOTE"); break;
+    case B_GLO: L("SETUP: SET, THEME, LIGHTS,"); L("MIDI OUT. AGAIN: CHANNEL,"); L("TUNE, SYNC, DUO"); L("SEL + GLO: REMOTE"); break;
     case B_EDIT: L("BANK: COPY TO AN EMPTY ONE"); L("(SEL: CLEAR IT)"); L("CHAIN: ADD (SEL: TAKE OFF)"); L("LIVE: THE CHAIN ON / OFF"); break;
     case B_REC: L("THE KEYS WRITE STEPS,"); L("THE CURSOR MOVES ON"); L("SEL + REC: ROLL A NEW"); L("LINE INTO THE BANK"); break;
     case B_OCTDN: L("PLAYING: THE SEQUENCE AN"); L("OCTAVE DOWN; ELSE THE KEYS"); L("SEL: THE STEP A SEMITONE"); L("WITH OCT+, 5 S: UPDATE MODE"); break;
@@ -2016,11 +2024,94 @@ static void splash_tick(void)
     plat_leds(n ? 1u << B_PLAY : 0u, k);
 }
 
+/* SQUELCH (game.c): what falls is the line the cursor voice plays (ALGORITHM picks it before you start), each
+ * note in one of four lanes by its pitch, the lowest notes of the bank on the left. A voice off its sequence, or
+ * muted, gives no notes. */
+static const sq_bank_t *gm_bank(void) { return &ac_set.seq.bank[ui.voice][ac_sq.v[ui.voice].bank % SQ_NBANK]; }
+static int gm_step(void) { return ac_playing && ac_sq.v[ui.voice].seq_on ? ac_sq.v[ui.voice].step : -1; }
+static int gm_len(void) { int l = gm_bank()->len; return l < 1 ? 16 : l; }
+static int gm_per_beat(void)
+{
+    static const uint8_t PB[SQ_NTIME] = {4, 6, 2, 8};
+    return PB[gm_bank()->time % SQ_NTIME];
+}
+static int gm_note(int lane, int i)
+{
+    const sq_bank_t *b = gm_bank();
+    int lo = 127, hi = 0, k, n = gm_len(), l;
+    if (!ac_sq.v[ui.voice].seq_on || ac_sq.v[ui.voice].mute || b->step[i % SQ_NSTEP].gate != GT_NOTE)
+        return 0;
+    for (k = 0; k < n && k < SQ_NSTEP; k++)
+        if (b->step[k].gate == GT_NOTE) {
+            lo = b->step[k].note < lo ? b->step[k].note : lo;
+            hi = b->step[k].note > hi ? b->step[k].note : hi;
+        }
+    l = (b->step[i % SQ_NSTEP].note - lo) * 4 / (hi - lo + 1);
+    return l == lane;
+}
+static uint16_t gm_col(int lane)
+{
+    uint16_t c[4];
+    c[0] = VC(ui.voice), c[1] = K_HOT, c[2] = K_COLD, c[3] = mix(VC(ui.voice), K_HOT, 8);
+    return c[lane & 3];
+}
+static const char *gm_lane_name(int lane) { static const char *const N[4] = {"LOW", "MID", "HIGH", "TOP"}; return N[lane]; }
+static const char *gm_what(void)
+{
+    static const char *const W[SQ_NVOICE] = {"THE BASS LINE AS IT PLAYS", "THE LEAD AS IT PLAYS", "THE PAD AS IT PLAYS"};
+    return W[ui.voice % SQ_NVOICE];
+}
+#include "game.c"
+
+/* DUO (acd.h): as the lead, about once a second who leads and the key, and each bank the bass picks as it
+ * happens (its linked voices go with it); as the follow, the same picked here. A fill means nothing to ACD-1. */
+static struct { uint32_t hello_t, heard, sections, seen_t; int queued, peer_said; } duo;
+static void duo_tick(void)
+{
+    int mode = par_get(P_DUO);
+    uint32_t now = plat_ms();
+    if (mode == AC_DUO_LEAD) {
+        if (now - duo.hello_t >= 1000u) {
+            duo.hello_t = now;
+            ac_duo(AC_CC_HELLO, AC_DUO_ME);
+            ac_duo(AC_CC_ROOT, par_get(P_ROOT));
+        }
+        if (ac_sq.v[0].queued != duo.queued) {
+            duo.queued = ac_sq.v[0].queued;
+            if (ac_sq.v[0].queued >= 0)
+                ac_duo(AC_CC_SECTION, ac_sq.v[0].queued | (ac_sq.v[0].qnow ? 64 : 0));
+        }
+        return;
+    }
+    if (mode != AC_DUO_FOLLOW) {                 /* not following: what came in is old news by the time it is */
+        duo.heard = ac_duo_heard, duo.sections = ac_duo_sections;
+        duo.peer_said = 0;
+        return;
+    }
+    if (ac_duo_heard != duo.heard) {
+        duo.heard = ac_duo_heard;
+        duo.seen_t = now;
+        if (!duo.peer_said) {
+            duo.peer_said = 1;
+            say("DUO", ac_duo_peer == 1 ? "FOLLOWING ACD-1" : ac_duo_peer == 2 ? "FOLLOWING RTM-8" : "FOLLOWING");
+        }
+        if (par_get(P_ROOT) != ac_duo_root)
+            par_put(P_ROOT, ac_duo_root);       /* its key: SEL + REC rolls in it */
+    }
+    if (duo.peer_said && now - duo.seen_t > 3000u)
+        duo.peer_said = 0;
+    if (ac_duo_sections != duo.sections) {
+        duo.sections = ac_duo_sections;
+        ac_pick(0, (ac_duo_section & 15) % SQ_NBANK, (ac_duo_section & 64) != 0, 0);
+    }
+}
+
 void ui_init(void)
 {
     int v;
     memset(&ui, 0, sizeof ui);
     ui.touched = -1;
+    duo.queued = -1;
     ui.boot_t = plat_ms();
     ui.seed = 0xAC1D0001u;
     for (v = 0; v < SQ_NVOICE; v++)
@@ -2059,7 +2150,14 @@ void ui_frame(void)
         if (!ac_playing)
             ac_play();
     }
+    duo_tick();
+    if (gm.on) {
+        gm_frame();
+        return;
+    }
     input();
+    if (gm.on)
+        return;
     draw_header();
     draw_main();
     draw_knobs();
@@ -2069,6 +2167,6 @@ void ui_frame(void)
 
 void ui_input_only(void)
 {
-    if (!ui.splash)
+    if (!ui.splash && !gm.on)
         input();
 }

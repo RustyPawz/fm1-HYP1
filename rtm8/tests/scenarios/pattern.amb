@@ -1,0 +1,119 @@
+# RTM-8 pattern: it plays from boot (set 1, Warehouse, pattern 1); white keys turn the track's steps on and
+# off, black keys pick the track; SEL + a white key and PRESETS pick a pattern for the end of the bar; mutes
+# (FX held); the step loop (EDIT held + two white keys); the fill (black key 10 held); pattern shift (OCT);
+# the chain (FX); tap tempo
+expect set 0
+wait 1500
+expect playing 1
+expect view 0
+expect pat 0
+expect notes >10
+wait 120
+shot pattern.png
+# the kick: step 2 on, then off again
+expect track 0
+expect on0.0.1 0
+tapkey w1
+expect on0.0.1 1
+expect dirty 1
+tapkey w1
+expect on0.0.1 0
+# black key 2: the snare; step 4 on
+tapkey b1
+expect track 1
+tapkey w3
+expect on0.1.3 1
+# the bass: a white key a note
+tapkey b6
+expect track 6
+tapkey w0
+expect on0.6.0 0
+tapkey w0
+expect on0.6.0 1
+leds
+wait 120
+shot pattern_bass.png
+# SEL + white 3: pattern 3, queued to the end of the bar
+press SEL
+tapkey w2
+release SEL
+expect queued 2
+wait 120
+shot pattern_queued.png
+wait 2200
+expect pat 2
+expect queued -1
+# PRESETS: pattern 4 next; SEL + PRESETS: now (on the next step)
+spin PRESET 1
+wait 10
+expect queued 3
+press SEL
+spin PRESET -1
+release SEL
+wait 200
+expect pat 2
+press SEL
+tapkey w0
+release SEL
+wait 2200
+expect pat 0
+# FX held: black key 1 mutes the kick, white key 7 solos the bass
+press FX
+wait 400
+expect fxwin 1
+tapkey b0
+expect mutes 1
+wait 120
+shot mutes.png
+tapkey w6
+expect mutes 191
+tapkey w6
+expect mutes 0
+release FX
+wait 40
+expect fxwin 0
+# EDIT held + white 5 and white 8: a loop of steps 5 to 8, gone when EDIT lets go
+press EDIT
+tapkey w4
+tapkey w7
+wait 400
+expect loop 404
+wait 120
+shot loop.png
+release EDIT
+wait 400
+expect loop 0
+# the fill: black key 10 held
+key b9 down
+wait 300
+expect fill 1
+wait 120
+shot fill.png
+key b9 up
+wait 40
+expect fill 0
+# OCT+: the snare a step later
+tapkey b1
+expect on0.1.3 1
+tap OCT+
+expect on0.1.4 1
+expect on0.1.3 0
+tap OCT-
+expect on0.1.3 1
+# FX: the chain on, then off
+tap FX
+wait 10
+expect chainon 1
+tap FX
+wait 10
+expect chainon 0
+# tap tempo: black key 11, four taps at 500 ms
+tapkey b10
+wait 410
+tapkey b10
+wait 410
+tapkey b10
+wait 410
+tapkey b10
+expect par0 >115
+expect par0 <125

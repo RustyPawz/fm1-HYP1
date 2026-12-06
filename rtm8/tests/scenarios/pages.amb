@@ -1,0 +1,148 @@
+# RTM-8 pages: Step (a drum step's sub-steps and chance; the bass's note, gate and slide; REC writing notes;
+# SEL + REC rolling a line), Sound (each track's banks), FX, Song (the chain built with EDIT), Setup and the
+# themes; SEL + knobs on Pattern (the second four)
+tap SEQ
+expect view 1
+# the kick's step 1: three sub-steps, a 50% chance
+turn SELECT 0
+spin K1 2
+expect sub0.0.0 3
+spin K2 2
+expect prob0.0.0 2
+wait 120
+shot step_kick.png
+# the hats on step 2 at 25%
+tapkey b2
+spin SELECT 1
+spin K2 3
+expect on0.2.1 1
+expect prob0.2.1 3
+wait 120
+shot step_hats.png
+# the bass: REC on, stopped: three keys write steps 1-3
+tap PLAY
+wait 100
+expect playing 0
+tapkey b6
+tap REC
+expect rec 1
+spin SELECT -1
+expect step 0
+tapkey 7
+tapkey 10
+tapkey 14
+expect note0.0 48
+expect note0.1 51
+expect note0.2 55
+expect step 3
+tap REC
+expect rec 0
+spin SELECT -1
+spin K3 2
+expect bflag0.2 9
+wait 120
+shot step_bass.png
+# SEL + REC: a new bass line
+press SEL
+tap REC
+release SEL
+expect dirty 1
+tap PLAY
+wait 100
+# Sound: the kick's two banks, the bass's three
+tapkey b0
+tap ENV
+expect view 2
+expect bpage 0
+wait 120
+shot sound_kick.png
+spin K1 10
+expect par10 10
+tap ENV
+expect bpage 1
+spin K1 1
+expect par14 1
+wait 120
+shot sound_kick_model.png
+tapkey b6
+expect bpage 0
+wait 200
+shot sound_bass.png
+tap ENV
+tap ENV
+expect bpage 2
+wait 120
+shot sound_bass_osc.png
+tapkey b4
+wait 120
+shot sound_clap.png
+# Pattern: SEL + knobs, the clap's second four (Model)
+tap HOME
+press SEL
+spin K1 2
+release SEL
+expect par46 2
+# FX: the master, delay and reverb, tempo
+tap LFO
+expect view 3
+wait 120
+shot fx.png
+tap LFO
+wait 120
+shot fx_delay.png
+tap LFO
+expect fxpage 2
+spin K2 1
+expect par9 10
+# Song: EDIT adds the pattern playing; the chain on with knob 2
+tap ARP
+expect view 4
+expect chainlen 6
+tap EDIT
+expect chainlen 7
+press SEL
+tap EDIT
+release SEL
+expect chainlen 6
+spin K2 1
+wait 10
+expect chainon 1
+wait 120
+shot song.png
+# Setup: the five themes
+tap GLO
+expect view 5
+wait 120
+shot setup.png
+spin K2 1
+wait 120
+shot t-green.png
+tap HOME
+wait 120
+shot pattern_green.png
+spin K2 0
+tap GLO
+spin K2 1
+tap HOME
+wait 120
+shot pattern_purple.png
+tap GLO
+spin K2 1
+tap HOME
+wait 120
+shot pattern_blue.png
+tap GLO
+spin K2 1
+tap HOME
+wait 120
+shot pattern_red.png
+tap GLO
+spin K2 1
+expect par76 4
+# help: HOME held
+press HOME
+wait 1000
+expect help 7
+wait 120
+shot help.png
+release HOME

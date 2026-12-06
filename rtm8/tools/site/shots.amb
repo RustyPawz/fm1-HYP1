@@ -1,0 +1,574 @@
+# RTM-8's renders: the simulator's screens and lights (tools/site/mockups.py runs this). 'echo @name' then
+# 'leds' names the lights that go with a shot.
+#   sh host/build_host.sh && mkdir -p build/site_shots && \
+#       build/host/amb_host tools/site/shots.amb build/site_shots > build/site_shots/log.txt
+splash 3200
+reboot
+wait 900
+shot splash.png
+wait 1800
+shot splash_rtm.png
+wait 800
+# set 1 (Warehouse) playing from boot: a few bars in
+wait 6000
+expect playing 1
+wait 120
+shot pattern.png
+echo @pattern
+leds
+# the bass's row on the Pattern page
+tapkey b6
+wait 400
+wait 120
+shot pattern_bass.png
+echo @pattern_bass
+leds
+tapkey b0
+# the kick's steps
+tap SEQ
+wait 400
+wait 120
+shot step.png
+echo @step
+leds
+# the hats' steps
+tapkey b2
+wait 400
+wait 120
+shot step_hats.png
+# the bass's steps
+tapkey b6
+wait 400
+wait 120
+shot step_bass.png
+echo @step_bass
+leds
+# the sounds: the kick's two banks, the bass's filter, the clap, the master
+tapkey b0
+tap ENV
+wait 400
+wait 120
+shot sound.png
+echo @sound
+leds
+tap ENV
+wait 400
+wait 120
+shot sound_model.png
+tapkey b4
+wait 400
+wait 120
+shot sound_clap.png
+tapkey b6
+wait 400
+wait 120
+shot sound_bass.png
+echo @sound_bass
+leds
+tapkey b7
+wait 400
+wait 120
+shot sound_master.png
+tapkey b0
+# the FX pages
+tap LFO
+wait 400
+wait 120
+shot fx.png
+echo @fx
+leds
+tap LFO
+wait 400
+wait 120
+shot fx_delay.png
+# the song chain
+tap ARP
+wait 400
+wait 120
+shot song.png
+echo @song
+leds
+# setup, the device
+tap GLO
+wait 400
+wait 120
+shot setup.png
+echo @setup
+leds
+tap GLO
+wait 400
+wait 120
+shot device.png
+# a help card: SEQ held
+press SEQ
+wait 1000
+wait 120
+shot help.png
+release SEQ
+wait 200
+expect dirty 0
+# the five sets, each in its own theme
+tap GLO
+wait 100
+tap HOME
+wait 4000
+wait 120
+shot s_warehouse.png
+echo @s_warehouse
+leds
+tap GLO
+wait 100
+spin K1 1
+spin K2 1
+expect set 1
+tap HOME
+wait 4000
+wait 120
+shot s_phosphor.png
+tap GLO
+wait 100
+spin K1 1
+spin K2 1
+expect set 2
+tap HOME
+wait 4000
+wait 120
+shot s_electro.png
+tap GLO
+wait 100
+spin K1 1
+spin K2 1
+expect set 3
+tap HOME
+wait 4000
+wait 120
+shot s_breaks.png
+tap GLO
+wait 100
+spin K1 1
+spin K2 1
+expect set 4
+tap HOME
+wait 4000
+wait 120
+shot s_acidnight.png
+# back to set 1, yellow
+tap GLO
+spin K1 -4
+spin K2 -4
+expect set 0
+expect par76 0
+tap HOME
+wait 3000
+# mutes: FX held, black key 2 mutes the snare, black key 7 the bass
+press FX
+wait 500
+tapkey b1
+tapkey b6
+wait 120
+shot mutes.png
+echo @mutes
+leds
+tapkey b1
+tapkey b6
+release FX
+wait 50
+expect mutes 0
+# a step loop: EDIT held, white keys 5 and 8
+press EDIT
+tapkey w4
+tapkey w7
+wait 600
+wait 120
+shot loop.png
+echo @loop
+leds
+release EDIT
+wait 300
+expect loop 0
+wait 1500
+# the fill: black key 10 held
+key b9 down
+wait 500
+wait 120
+shot fill.png
+echo @fill
+leds
+key b9 up
+wait 100
+# writing: the clap, REC on, hits going in as it plays
+tapkey b4
+tap SEQ
+tap REC
+wait 300
+tapkey w0
+wait 250
+tapkey w0
+wait 250
+key w0 down
+wait 60
+wait 120
+shot rec.png
+echo @rec
+leds
+key w0 up
+tap REC
+tapkey b0
+# the themes, on the Pattern page
+tap HOME
+wait 1500
+wait 120
+shot t_yellow.png
+tap GLO
+wait 100
+spin K2 1
+tap HOME
+wait 1500
+wait 120
+shot t_green.png
+tap GLO
+wait 100
+spin K2 1
+tap HOME
+wait 1500
+wait 120
+shot t_purple.png
+tap GLO
+wait 100
+spin K2 1
+tap HOME
+wait 1500
+wait 120
+shot t_blue.png
+tap GLO
+wait 100
+spin K2 1
+tap HOME
+wait 1500
+wait 120
+shot t_red.png
+tap GLO
+spin K2 -4
+tap HOME
+# on MIDI clock (Setup: Sync on Clock): EXT and the tempo in the header
+tap PLAY
+wait 300
+expect playing 0
+midi FA 0 0
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+expect ext 1
+wait 120
+shot synced.png
+echo @synced
+leds
+tap GLO
+tap GLO
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+midi F8 0 0
+wait 21
+wait 120
+shot synced_setup.png

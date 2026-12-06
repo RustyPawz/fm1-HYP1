@@ -85,6 +85,7 @@ void plat_play_red(int red) { (void)red; }      /* the device's PLAY colour: gre
 static uint32_t min_q[MQ], mi_w, mi_r;
 static FILE *midi_log;
 static uint32_t midi_out_count, clock_out_count;
+static int duo_out[128];                       /* the last value of each Duo CC sent (-1 none) */
 int plat_midi_in(uint32_t *pkt)
 {
     if (mi_r == mi_w)
@@ -98,6 +99,8 @@ static void web_midi_push(uint32_t pkt);
 void plat_midi_out(uint32_t pkt)
 {
     midi_out_count++;
+    if (((pkt >> 8) & 0xFF) == 0xBE)
+        duo_out[(pkt >> 16) & 0x7F] = (int)(pkt >> 24);
 #ifdef EN_WEB
     web_midi_push(pkt);
 #endif
@@ -396,6 +399,20 @@ static int expect(const char *what, const char *val)
         got = (int)ac_notes;
     else if (!strcmp(what, "ticks"))              /* sequencer ticks since start */
         got = (int)ac_ticks;
+    else if (!strcmp(what, "game"))               /* SQUELCH: 0 off, 1 the title, 2 playing, 3 the result */
+        got = gm.on ? 1 + gm.state : 0;
+    else if (!strcmp(what, "gscore"))
+        got = (int)gm.score;
+    else if (!strcmp(what, "ghits"))
+        got = gm.perfect + gm.good;
+    else if (!strcmp(what, "gperfect"))
+        got = gm.perfect;
+    else if (!strcmp(what, "gmiss"))
+        got = gm.miss;
+    else if (!strcmp(what, "gheat"))
+        got = gm.heat_sent;
+    else if (sscanf(what, "duo%d", &bk) == 1)     /* duoCC: the last Duo CC sent, -1 none */
+        got = duo_out[bk & 127];
     else if (!strcmp(what, "ext"))
         got = ac_ext;
     else if (!strcmp(what, "notes_since"))        /* since the last "mark": notes played, MIDI messages sent */
@@ -463,6 +480,7 @@ int main(int argc, char **argv)
     char line[512], out[400];
     const char *dir = argc > 2 ? argv[2] : ".";
     int lineno = 0, fails = 0;
+    memset(duo_out, 0xFF, sizeof duo_out);
     if (argc < 2) {
         fprintf(stderr, "usage: amb_host SCRIPT [OUTDIR]\n");
         return 2;
@@ -599,6 +617,8 @@ int main(int argc, char **argv)
         else if (!strcmp(cmd, "reboot")) {
             memset(&proj, 0, sizeof proj);
             boot();
+        } else if (!strcmp(cmd, "gauto")) {       /* SQUELCH plays itself: each note pressed on its time (0/1) */
+            gm_auto = atoi(a);
         } else if (!strcmp(cmd, "mark")) {        /* the counters notes_since and midi_since start here */
             mark_notes = ac_notes;
             mark_midi = midi_out_count;

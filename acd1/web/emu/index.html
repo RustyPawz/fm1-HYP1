@@ -162,6 +162,11 @@ body.stream .ctl.knob.sv-turn > circle:first-child { stroke: #ff9a3c; stroke-wid
     <label>MIDI in from <select id="midi-in" disabled><option value="">none</option></select></label>
   </div>
   <p class="note" id="midi-seen" hidden></p>
+  <div class="row">
+    <b>Duo</b>
+    <label><input type="checkbox" id="duo-link"> Link with RTM-8 in another tab</label>
+  </div>
+  <p class="note" id="duo-note">Duo: open the RTM-8 emulator in another tab of this browser and tick this on both. On one, set Duo to Lead (GLO twice, KNOB 4); on the other, Follow. The follower keeps time with the leader, starts and stops with it, takes its key, and picks the same pattern or bank when the leader does. Two FM-1s do the same over MIDI: a computer between them, or a USB-MIDI host box from the leader into the follower's TRS jack.</p>
   <p class="note" id="remote-note">Remote: with ACD-1 on your FM-1 and MIDI connected here, hold SEL and press GLO on the FM-1. Its panel plays this emulator (every button, key and knob, and MASTER) and goes quiet itself; its lights follow this one. SEL + GLO again gives it back.</p>
   <p class="note" id="midi-note">MIDI out sends what Setup asks for (MIDI out: Notes, Clock or Both, Both by default): each voice's notes on its own channel (bass, lead and pad on 1, 2 and 3 by default; Channel on the second Setup page moves them), and the clock (24 a beat, START and STOP). Notes in on a voice's channel play that voice; on any other channel, the cursor's voice; with REC on the Bank page, they write steps. Clock from a DAW: Sync on the second Setup page (Clock by default); START plays from the top, STOP stops. To reach a DAW on this computer, use a virtual MIDI port: the IAC Driver (Mac) or loopMIDI (Windows).</p>
 </section>
@@ -216,7 +221,7 @@ body.stream .ctl.knob.sv-turn > circle:first-child { stroke: #ff9a3c; stroke-wid
         <h3>Setup <span>GLO, again for the device</span></h3>
         <dl>
           <dt>Set, Theme, Lights, MIDI out</dt><dd>One of five sets (Sunburst, Phosphor, Ultraviolet, Cobalt, Ember; with changes unsaved, turn twice to drop them); Yellow, Green, Purple, Blue or Red; the key lights; what MIDI goes out.</dd>
-          <dt>Channel, Tune, Sync</dt><dd>The bass's MIDI channel (the lead and pad the next two); fine tuning in cents; Free, or Clock: follows MIDI clock while it comes. Hold SAVE on Setup: the set as it came.</dd>
+          <dt>Channel, Tune, Sync, Duo</dt><dd>The bass's MIDI channel (the lead and pad the next two); fine tuning in cents; Free, or Clock: follows MIDI clock while it comes. Duo (Off, Lead, Follow): played with RTM-8, below. Hold SAVE on Setup: the set as it came.</dd>
         </dl>
       </div>
     </div>
@@ -228,6 +233,7 @@ body.stream .ctl.knob.sv-turn > circle:first-child { stroke: #ff9a3c; stroke-wid
       <li><b>PLAY</b> plays or stops; SEL + PLAY from the top. <b>FX</b> the voice's sequence off (the keys play it) or on; held, black keys 1–3 mute and white keys 1–3 solo.</li>
       <li><b>OCT−</b> / <b>OCT+</b> while the voice's sequence plays: an octave down or up, landing on its next step. Otherwise the keys' octave.</li>
       <li><b>SAVE</b> saves the set and the device's settings.</li>
+      <li><b>SEL + HOME</b>: <b>SQUELCH</b>, the rhythm game. The groove keeps playing; the cursor voice's line as it plays, by pitch falls down four lanes, and you press white keys 1&ndash;4 (or 9&ndash;12) as each note lands. Hits open the bass's filter, misses close it. KNOB 1 the level, KNOB 2 the length; HOME out.</li>
       <li>Hold a button for a second and a card says what it does (with a mouse: <kbd>Shift</kbd>-click to hold it).</li>
     </ul>
   </div>
@@ -344,7 +350,7 @@ function hit(c, cls) {
 }
 // what each control does, on hover (the Buttons list below says the same)
 const TIP = { SEL: "A shift (with a white key: the voice's bank)", FX: "The voice's sequence off (the keys play it) / on; hold: mutes (black keys 1-3) and solos (white keys 1-3)", ENV: "Voice page (again: its next page)", ARP: "Chain page: the voice's chain and its link", LFO: "Space page (again: the next)", EDIT: "Bank: copy to an empty bank (SEL: clear). Chain: add the bank playing (SEL: the last off). Live: the chain on / off", GLO: "Setup page (again: the device); on the FM-1, SEL + GLO plays this emulator",
-  HOME: "Live page: the three voices", SAVE: "Save the set; hold on Setup: the set as it came", SEQ: "Bank page: the voice's steps", PLAY: "Play / stop (SEL: from the top)", REC: "The keys write steps (SEL: roll a new line)",
+  HOME: "Live page: the three voices (SEL: SQUELCH, the rhythm game)", SAVE: "Save the set; hold on Setup: the set as it came", SEQ: "Bank page: the voice's steps", PLAY: "Play / stop (SEL: from the top)", REC: "The keys write steps (SEL: roll a new line)",
   "OCT-": "Playing: the voice's sequence an octave down; else the keys (SEL on Bank: the step a semitone)", "OCT+": "Playing: the voice's sequence an octave up; else the keys (SEL on Bank: the step a semitone)", SELECT: "Bank: the step. Chain: the entry. Live: the tempo. Elsewhere the page", ALGORITHM: "The voice: bass, lead, pad", PRESETS: "The voice's bank, queued (SEL: now)",
   KNOB1: "The page's first value (Bank: the step's note)", KNOB2: "The page's second (Bank: the gate)", KNOB3: "The page's third (Bank: accent and slide)", KNOB4: "The page's fourth (Bank: the octave)" };
 for (const [n, c] of [...Object.entries(buttons), ...Object.entries(knobs)]) if (TIP[n]) c.g.setAttribute("aria-description", TIP[n]);
@@ -588,7 +594,26 @@ for (const r of document.querySelectorAll('input[name="aout"]')) r.addEventListe
 
 let midiAccess = null, midiOut = null, midiIn = null;
 const outSel = document.getElementById("midi-out"), inSel = document.getElementById("midi-in");
+// DUO: two emulator tabs (ACD-1 and RTM-8) pass each other their clock and Duo messages (channel 15)
+const duoBox = document.getElementById("duo-link");
+let duoChan = null;
+function duoPass(st) { return st === 0xF8 || st === 0xFA || st === 0xFB || st === 0xFC || st === 0xBE; }
+function duoSet() {
+  if (duoBox.checked && !duoChan && "BroadcastChannel" in window) {
+    duoChan = new BroadcastChannel("fm1-duo");
+    duoChan.onmessage = (e) => { const d = e.data; if (Array.isArray(d) && duoPass(d[0])) send({ type: "midi", data: d.slice(0, 3) }); };
+  } else if (!duoBox.checked && duoChan) { duoChan.close(); duoChan = null; }
+  try { localStorage.setItem("fm1-duo-link", duoBox.checked ? "1" : ""); } catch {}
+}
+try { duoBox.checked = localStorage.getItem("fm1-duo-link") === "1"; } catch {}
+duoBox.addEventListener("change", duoSet);
+duoSet();
+let duoLeadUntil = 0;                  // this box said it leads (its CC 20) lately: only then does its clock cross
 function midiSend(list) {
+  if (duoChan) for (const d of list) {
+    if (d[0] === 0xBE && d[1] === 20) duoLeadUntil = performance.now() + 2500;
+    if (d[0] === 0xBE || (duoPass(d[0]) && performance.now() < duoLeadUntil)) duoChan.postMessage([d[0], d[1] || 0, d[2] || 0]);
+  }
   if (!midiOut) return;
   for (const d of list) {
     const st = d[0];
@@ -708,7 +733,7 @@ function onMidi(e, input) {
     return;
   }
   if (input !== midiIn) return;                                                        // the chosen input: notes, clock
-  if (st === 0xF8 || st === 0xFA || st === 0xFB || st === 0xFC || type === 0x90 || type === 0x80) send({ type: "midi", data: [...d] });
+  if (st === 0xF8 || st === 0xFA || st === 0xFB || st === 0xFC || st === 0xBE || type === 0x90 || type === 0x80) send({ type: "midi", data: [...d] });
 }
 outSel.addEventListener("change", pickPorts);
 inSel.addEventListener("change", pickPorts);

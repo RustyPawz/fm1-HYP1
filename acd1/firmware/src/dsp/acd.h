@@ -43,7 +43,7 @@ enum {
     P_VOX,
     P_NSET = P_VOX + AC_NVK * SQ_NVOICE,           /* the parameters a set keeps */
     /* the device's (saved in the project) */
-    P_TUNE = P_NSET, P_SYNC, P_MIDI, P_MCH, P_THEME, P_LEDS,
+    P_TUNE = P_NSET, P_SYNC, P_MIDI, P_MCH, P_THEME, P_LEDS, P_DUO,
     P_NPARAMS
 };
 #define P_V(v, k) (P_VOX + AC_NVK * (v) + (k))
@@ -51,6 +51,19 @@ enum {
 #define AC_NTHEMES 5
 enum { TH_YELLOW, TH_GREEN, TH_PURPLE, TH_BLUE, TH_RED };
 enum { AC_MIDI_OFF, AC_MIDI_NOTES, AC_MIDI_CLOCK, AC_MIDI_BOTH };   /* P_MIDI: what goes out */
+
+/* DUO: two boxes (ACD-1 and RTM-8) played together over MIDI (a computer between them, a USB-MIDI host into the
+ * other's TRS jack, or two emulators). The LEAD sends its clock, START and STOP, and these on channel 15, and no
+ * notes (they would play the other's voices); the FOLLOW follows the clock whatever Sync says, and these: */
+enum { AC_DUO_OFF, AC_DUO_LEAD, AC_DUO_FOLLOW };   /* P_DUO */
+#define AC_DUO_CH 14u                  /* channel 15 */
+#define AC_DUO_ME 1                    /* this box in CC_HELLO: 1 ACD-1, 2 RTM-8 */
+enum {
+    AC_CC_HELLO = 20,                  /* who leads (1 ACD-1, 2 RTM-8), about once a second */
+    AC_CC_ROOT = 21,                   /* the key's root, 0..11 */
+    AC_CC_SECTION = 22,                /* the pattern / bank picked, 0..15 (+64: on the next step, not the bar's end) */
+    AC_CC_FILL = 23,                   /* a fill held (127) or let go (0) */
+};
 
 typedef struct {
     const char *name;
@@ -98,6 +111,8 @@ void ac_seq(int voice, int on);
 void ac_mute(int voice, int on);
 void ac_panic(void);
 void ac_remote(int on);                        /* remote: silent and no MIDI out (1), or back (0) */
+void ac_duo(int cc, int value);                /* DUO LEAD: a message to the other box (channel 15) */
+void ac_heat(int heat);                        /* the game: 0..100 opens the bass's filter (not saved) */
 /* MIDI clock in: with SYNC on, the sequencer follows it while it comes (24 a beat); START plays from the top,
  * CONTINUE carries on, STOP stops. Without it (or SYNC off), its own tempo. */
 enum { AC_CLK_TICK, AC_CLK_START, AC_CLK_CONTINUE, AC_CLK_STOP };
@@ -120,3 +135,6 @@ extern volatile uint8_t ac_note[SQ_NVOICE];    /* each voice's last note */
 extern volatile uint32_t ac_notes;             /* notes since start (for tests) */
 extern volatile uint32_t ac_ticks;             /* sequencer ticks since start */
 float ac_cutoff_hz(void);                      /* the bass's cutoff now (the screen's filter curve) */
+/* DUO FOLLOW: what the lead last said, and a count of each message (the screen acts when it moves) */
+extern volatile uint8_t ac_duo_peer, ac_duo_root, ac_duo_section, ac_duo_fill;
+extern volatile uint32_t ac_duo_heard, ac_duo_sections, ac_duo_fills;
