@@ -177,6 +177,7 @@ a.unbrick u { color: var(--ink); text-decoration-color: #7dd87d; }
       <select id="fw-pick" onchange="if (this.value) location.href = this.value">
         <option value="">Choose a firmware…</option>
 __OPTIONS__
+        <optgroup label="Tools"><option value="unbrick/">FM-1 Unbricker · stock firmware back over USB</option></optgroup>
         <optgroup label="Also by RedtailWorks"><option value="https://rustypawz.github.io/orrery/">Orrery · generative modular in your browser</option></optgroup>
       </select></div>
   </div>

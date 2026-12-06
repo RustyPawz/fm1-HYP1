@@ -19,6 +19,8 @@ EXPERIMENTAL = {"lof", "eco", "grav", "cty", "bit", "acd"}
 SECTIONS = ("emu", "install", "manual", "board")
 # RedtailWorks' browser tools on their own sites: offered on every bar after the firmwares
 EXTRAS = [("https://rustypawz.github.io/orrery/", "Orrery · generative modular in your browser")]
+# the site's own tools, after the firmwares: (folder, label); the unbricker's page (tools/site/unbrick.py)
+TOOLS = [("unbrick", "FM-1 Unbricker · stock firmware back over USB")]
 
 BAR = """<style>
 .rw-switch { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; box-sizing: border-box;
@@ -64,17 +66,22 @@ def main(root):
                 while (a := t.find(f"<!--{key}-->")) >= 0 and (b := t.find(f"<!--/{key}-->", a)) > a:
                     t = t[:a] + t[b + len(f"<!--/{key}-->"):]
             idx.write_text(t, encoding="utf-8")
+    tools = [(d, label) for d, label in TOOLS if (root / d / "index.html").exists()]
     open1 = (root / "open1" / "index.html").exists()       # OPEN-1's page (tools/site/open1.py): a link to it on every bar
     hub = (root / "index.html").exists() and "<!--rw-hub-->" in (root / "index.html").read_text(encoding="utf-8")
     for f in sorted(root.rglob("*.html")):
         rel = f.relative_to(root)
         if hub and rel == Path("index.html"):
             continue                                       # the front page has its own picker
-        if rel.parts[0] in ("open1", "unbrick"):
-            continue                                       # OPEN-1's page and the unbricker's aren't firmwares
-        prod, section, depth = page_parts(rel)
-        if prod not in built:
-            continue
+        if rel.parts[0] == "open1":
+            continue                                       # OPEN-1's page isn't a firmware (tools/site/open1.py)
+        tool = next((d for d, _ in tools if rel.parts[0] == d), None)
+        if tool:                                           # a tool's page: the bar too, the tool chosen
+            prod, section, depth = tool, "", len(rel.parts) - 1
+        else:
+            prod, section, depth = page_parts(rel)
+            if prod not in built:
+                continue
         page = f.read_text(encoding="utf-8")
         up = "" if '<base href="../">' in page else "../" * depth   # HYP-1's landing in hyp/ resolves from the root
         opts = [f'<option value="{up or "./"}">All firmwares · the front page</option>'] if hub else []
@@ -90,6 +97,10 @@ def main(root):
                 href = (up + base + (sec + "/" if sec else "")) or "./"
             label = f"{name} · {what}" + (" (experimental)" if key in EXPERIMENTAL else "")
             opts.append(f'<option value="{href}"{" selected" if key == prod else ""}>{label}</option>')
+        if tools:
+            opts.append('<optgroup label="Tools">' + "".join(
+                f'<option value="{up}{d}/"{" selected" if d == prod else ""}>{label}</option>' for d, label in tools)
+                + "</optgroup>")
         if len(opts) < 2 + hub:
             continue
         opts.append('<optgroup label="Also by RedtailWorks">' + "".join(

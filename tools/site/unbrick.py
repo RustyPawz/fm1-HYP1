@@ -39,8 +39,13 @@ body { background: var(--ground); color: var(--ink); margin: 0; padding: 24px 16
        font: 400 18px/1.6 "Barlow Semi Condensed", "Helvetica Neue", Arial, sans-serif; }
 main { max-width: 900px; margin: 0 auto; }
 header.site { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.2rem; margin: 0 0 1.6rem; }
-header.site a.back { color: var(--orange); text-decoration: none; font-weight: 600; }
+header.site h1 { margin: 0; }
 header.site nav { margin-left: auto; display: flex; gap: 1rem; font-size: 1rem; }
+.card.get h3 { margin-top: 1.1rem; } .card.get h3:first-child { margin-top: 0; }
+ol.steps { padding-left: 1.4rem; } ol.steps li { margin: .5rem 0; color: var(--muted); } ol.steps b { color: var(--ink); }
+details { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 18px; margin: 0 0 10px; }
+details summary { cursor: pointer; font: 600 1.05rem "Chakra Petch", sans-serif; color: var(--ink); }
+details p, details li { color: var(--muted); }
 a { color: var(--ink); text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 h1 { font: 700 2.4rem/1.1 "Chakra Petch", sans-serif; letter-spacing: .03em; margin: 0 0 .6rem; }
 h1 em { font-style: normal; color: var(--orange); }
@@ -67,72 +72,52 @@ footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule);
 </head>
 <body>
 <main>
-<header class="site"><a class="back" href="../">&larr; All firmwares</a>
-  <nav><a href="__REPO__/tree/main/tools/unbricker">Source</a><a href="https://www.youtube.com/@RedtailWorks">YouTube</a><a href="https://www.redtail.works">RedtailWorks</a></nav></header>
-<h1>FM-1 <em>Unbricker</em></h1>
-<p class="lede">Puts M-VAVE's stock firmware back on an FM-1 over USB, through the chip's own update mode. No extra
-hardware, no soldering, and nothing to install on Windows.</p>
+<header class="site"><h1>FM-1 <em>Unbricker</em></h1>
+  <nav><a href="__REPO__/tree/main/tools/unbricker">Source</a><a href="https://www.redtail.works">RedtailWorks</a></nav></header>
+<p class="lede">Puts M-VAVE's stock firmware back on an FM-1 that won't start, or a newer FM-1 that won't take updates.
+Over USB, nothing else needed.</p>
 
-<div class="when">
-  <div class="card"><h3>An FM-1 that won't start</h3><p>A firmware that crashes at start-up, a blank screen, or an install
-  that was cut off.</p></div>
-  <div class="card"><h3>A newer FM-1 that won't update</h3><p>Recently sold FM-1s have a different flash chip. Builds from
-  before 13 November 2026 (HYP-1 1.5.62 and earlier, the others before 0.0.96) run on them but ignore every update,
-  stock firmware included. Run this once, then install anything normally.</p></div>
-</div>
-
-<h2>First: the update mode</h2>
-<div class="card">
-<p>Plug the FM-1 into the computer, switch it on and <b>hold OCT&minus; and OCT+ together for 5 seconds</b>. It's
-now in the chip's update mode, waiting on USB. (If it crashes as it starts, it often gets there by itself after a couple of
-tries: just plug it in and switch it on.) Each tool below waits for it, so you can start the tool first.</p>
-</div>
-
-<h2>Windows</h2>
-<div class="card">
+<div class="card get">
 __WINDOWS__
+<h3>macOS and Linux</h3>
+<p>Paste this into Terminal and press Return (it asks for your computer's password):</p>
+<pre>bash -c "$(curl -fsSL __SITE__unbrick/fm1_rescue.sh)"</pre>
 </div>
 
-<h2>macOS and Linux</h2>
-<div class="card">
-<ol>
-  <li>Open <b>Terminal</b> and paste this, then press Return:
-<pre>bash -c "$(curl -fsSL __SITE__unbrick/fm1_rescue.sh)"</pre></li>
-  <li>On a Mac, the first time, it may ask to install Apple's command line tools: click Install, then run the command again.</li>
-  <li>It asks for your computer's password (nothing shows while you type): the system has to hand it the FM-1.</li>
-  <li>Put the FM-1 in update mode. It checks the FM-1, saves a backup, and asks you to type <b>yes</b> before it writes.</li>
+<h2>How</h2>
+<ol class="steps">
+  <li><b>Start the unbricker.</b> It gets M-VAVE's firmware and waits for the FM-1.</li>
+  <li><b>Plug in the FM-1, switch it on, and hold OCT&minus; and OCT+ together for 5 seconds.</b> That's the chip's update mode.</li>
+  <li><b>Type yes when it asks.</b> It has checked the FM-1 and saved a backup first. About a minute later the FM-1 restarts
+  into the stock firmware; then any installer on this site works again.</li>
 </ol>
-<p><a class="dl alt" href="fm1_rescue.sh" download>fm1_rescue.sh</a><a class="dl alt" href="fm1_rescue.py" download>fm1_rescue.py</a></p>
-</div>
 
-<h2>What it does</h2>
-<div class="card safe">
+<details><summary>When you need it</summary>
+<p>An FM-1 that won't start: a firmware that crashes at start-up, a blank screen, an install that was cut off (it often
+reaches update mode by itself: just plug it in and switch it on). Or a recently sold FM-1, with the newer flash chip, still
+on a build from before 13 November 2026 (HYP-1 1.5.62 and earlier, the others before 0.0.96): those run but ignore every
+update. Run this once, then install anything normally.</p></details>
+
+<details><summary>What it does</summary>
 <ol>
-  <li>Gets M-VAVE's own firmware: FM-1 V16 from M-VAVE, V15 from the Internet Archive (M-VAVE no longer offers it).
-  A copy already in your Downloads or on your Desktop is used instead. Each is checked against its known checksum.</li>
-  <li>Loads JieLi's flash loader into the FM-1's memory (downloaded from
-  <a href="https://github.com/kagaimiq/jl-uboot-tool">jl-uboot-tool</a> and checked too) and reads the chip and flash.
-  Anything but the FM-1's chip and its two flash parts: it stops, having written nothing.</li>
-  <li>Reads the whole flash and <b>saves a backup</b> (<code>fm1-backup-&hellip;.bin</code>, in the <code>fm1-rescue</code>
-  folder in your home folder) before anything else.</li>
-  <li>Picks the stock version whose bootloader your FM-1 already has, and <b>never touches the bootloader</b> or the
-  device data above the firmware.</li>
-  <li>Asks you. Then writes only the parts that differ, reads each one back, reads the whole flash again to check, and
-  restarts the FM-1 into stock. Cut short, it stays in update mode: run it again.</li>
-</ol>
-<p class="small">After that, M-VAVE's updater (M-UPGRADE) and every firmware's installer on this site work as usual.</p>
-</div>
+  <li>Gets M-VAVE's own firmware, V16 from M-VAVE and V15 from the Internet Archive (or a copy already in your Downloads
+  or on your Desktop), each checked against its known checksum.</li>
+  <li>Loads JieLi's flash loader into the FM-1's memory (from <a href="https://github.com/kagaimiq/jl-uboot-tool">jl-uboot-tool</a>,
+  checked too) and checks the chip and flash; anything that isn't an FM-1, it stops, having written nothing.</li>
+  <li>Reads the whole flash and saves a backup (<code>fm1-backup-&hellip;.bin</code>, in the <code>fm1-rescue</code> folder
+  in your home folder).</li>
+  <li>Picks the stock version whose bootloader the FM-1 already has, and never touches the bootloader or the device data.</li>
+  <li>After your yes, writes only what differs, reads each part back, checks the whole flash and restarts the FM-1. Cut
+  short, it stays in update mode: run it again.</li>
+</ol></details>
 
-<h2>If it doesn't work</h2>
-<div class="card">
+<details><summary>If it doesn't work</summary>
 <ul>
-  <li><b>It never finds the FM-1:</b> use a USB cable that carries data (many charging cables don't) and plug it in directly,
-  not through a hub. Hold OCT&minus; and OCT+ a little longer.</li>
-  <li><b>Windows: &ldquo;run it as an administrator&rdquo;:</b> right-click FM-1-Unbricker.exe and choose Run as administrator.</li>
-  <li><b>Anything else:</b> copy the whole window's text and post it on
-  <a href="__REPO__/issues">GitHub</a>, with the backup if it made one.</li>
-</ul>
-</div>
+  <li><b>It never finds the FM-1:</b> use a USB cable that carries data, plugged in directly (not through a hub), and hold
+  OCT&minus; and OCT+ a little longer.</li>
+  <li><b>Windows says to run it as an administrator:</b> right-click FM-1-Unbricker.exe and choose Run as administrator.</li>
+  <li><b>Anything else:</b> copy the window's text and post it on <a href="__REPO__/issues">GitHub</a>.</li>
+</ul></details>
 
 <footer>
 <p>The unbricker is Charles Vestal's FM-1 rescue (from <a href="https://github.com/charlesvestal/fm1-x0x">fm1-x0x</a> and
@@ -148,27 +133,14 @@ affiliated with M-VAVE. Using it is at your own risk.</p>
 </html>
 """
 
-WIN_EXE = """<ol>
-  <li>Download <b>FM-1-Unbricker.exe</b> and double-click it.</li>
-  <li>Windows asks whether to let it make changes: choose <b>Yes</b> (it needs an administrator to talk to the FM-1).
-  If a blue &ldquo;Windows protected your PC&rdquo; box appears first, choose <b>More info</b>, then <b>Run anyway</b>:
-  the program is new and not signed.</li>
-  <li>It downloads M-VAVE's firmware, then waits. Put the FM-1 in update mode.</li>
-  <li>It checks the FM-1, saves a backup, and asks you to type <b>yes</b> before it writes. About a minute later the FM-1
-  restarts into the stock firmware.</li>
-</ol>
+WIN_EXE = """<h3>Windows</h3>
 <p><a class="dl" href="FM-1-Unbricker.exe" download>Download FM-1-Unbricker.exe</a><span class="small">__SIZE__ &middot; Windows 10 and 11</span></p>
-<p class="small">Or with Python installed, in a terminal opened as administrator: <code>python fm1_rescue.py</code>.</p>"""
+<p class="small">Double-click it and choose Yes when Windows asks (it needs an administrator to reach the FM-1). If
+&ldquo;Windows protected your PC&rdquo; appears first: More info, then Run anyway (the program is new and not signed).</p>"""
 
-WIN_PY = """<ol>
-  <li>Install <a href="https://www.python.org/downloads/">Python</a> from python.org (tick &ldquo;Add python.exe to PATH&rdquo;).</li>
-  <li>Download <a href="fm1_rescue.py" download>fm1_rescue.py</a>.</li>
-  <li>Open <b>Terminal</b> as administrator (right-click Start, Terminal (Admin)), go to your Downloads folder and run:
-<pre>cd $HOME\\Downloads
-python fm1_rescue.py</pre></li>
-  <li>It downloads M-VAVE's firmware and waits. Put the FM-1 in update mode; it checks, saves a backup and asks you to
-  type <b>yes</b> before it writes.</li>
-</ol>"""
+WIN_PY = """<h3>Windows</h3>
+<p>Install <a href="https://www.python.org/downloads/">Python</a>, download <a class="dl alt" href="fm1_rescue.py" download>fm1_rescue.py</a>,
+then in a terminal opened as administrator: <code>python fm1_rescue.py</code> (from the folder it's in).</p>"""
 
 
 def main(root, exe=None):
