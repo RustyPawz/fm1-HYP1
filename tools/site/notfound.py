@@ -63,6 +63,7 @@ li a:hover { border-color: var(--orange); }
   add(ROOT, "All the firmwares (the front page)");
   Object.keys(LATEST).forEach(function (k) { add(ROOT + LATEST[k][2], LATEST[k][1]); });
   add(ROOT + "open1/", "OPEN-1, the next idea");
+  add(ROOT + "unbrick/", "The FM-1 Unbricker, for an FM-1 that won't start or update");
   /* EVOL-1's pages became BIT-1's: evol/<anything> -> bit/<the same> (an old download then lands on BIT-1's) */
   if (/^evol(\\/|$)/i.test(rel)) {
     location.replace(ROOT + "bit/" + rel.replace(/^evol\\/?/i, "").replace(/evol1-[^\\/]*\\.fwsc$/i, "bit1-latest.fwsc"));

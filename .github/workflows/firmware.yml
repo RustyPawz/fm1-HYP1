@@ -27,7 +27,28 @@ concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  # The FM-1 Unbricker for Windows (tools/unbricker/fm1_rescue.py as one .exe that asks for an administrator), for
+  # the unbricker's page. A failure only leaves the page without the .exe (it then explains the Python way).
+  unbricker:
+    runs-on: windows-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: FM-1-Unbricker.exe
+        run: |
+          python -m pip install --quiet pyinstaller==6.22.3
+          python -m py_compile tools/unbricker/fm1_rescue.py
+          pyinstaller --onefile --console --uac-admin --name FM-1-Unbricker --distpath dist tools/unbricker/fm1_rescue.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unbricker-exe
+          path: dist/FM-1-Unbricker.exe
   build:
+    needs: unbricker
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -262,6 +283,14 @@ jobs:
           python3 tools/gen_manual_figures.py
           EN_VERSION="$AV" sh web/emu/build_clang.sh
           REPO_URL="https://github.com/$GITHUB_REPOSITORY/tree/main/acd1" python3 tools/make_pages.py "build/amb-$AV.fwsc" "$AV" ../build/pages/acd
+      - name: The Windows unbricker, from its job
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: unbricker-exe
+          path: build/unbricker
+      - name: The unbricker's page (unbrick/)
+        run: REPO_URL="https://github.com/$GITHUB_REPOSITORY" python3 tools/site/unbrick.py build/pages build/unbricker/FM-1-Unbricker.exe
       - name: The front page, all the firmwares (HYP-1's landing moves to hyp/)
         run: REPO_URL="https://github.com/$GITHUB_REPOSITORY" python3 tools/site/hub.py build/pages
       - name: OPEN-1's page (open1/ in the repository; open1/README.md says how to post an update)

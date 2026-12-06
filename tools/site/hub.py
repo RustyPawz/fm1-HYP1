@@ -153,6 +153,11 @@ a.open1 u { color: var(--ink); text-decoration-color: var(--orange); text-decora
 footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; align-items: center; }
 footer .rw { font: 700 1.05rem "Chakra Petch", sans-serif; letter-spacing: .08em; text-decoration: none; display: inline-flex; align-items: center; gap: .55rem; }
 footer .rw span:nth-of-type(1) { color: var(--purple-2); } footer .rw span:nth-of-type(2) { color: var(--orange); }
+a.unbrick { display: block; text-decoration: none; color: var(--muted); background: var(--card, #1e1c24); border: 1px solid var(--rule, #36323f);
+            border-left: 4px solid #7dd87d; border-radius: 10px; padding: 16px 20px; }
+a.unbrick:hover, a.unbrick:focus-visible { border-color: #7dd87d; color: var(--ink); outline: none; }
+a.unbrick b { font: 700 1.3rem "Chakra Petch", sans-serif; color: #7dd87d; letter-spacing: .04em; }
+a.unbrick u { color: var(--ink); text-decoration-color: #7dd87d; }
 @media (max-width: 760px) { .intro, .fws, a.open1 { grid-template-columns: 1fr; } h1 { font-size: 1.8rem; } }
 </style>
 </head>
@@ -188,6 +193,9 @@ __OPTIONS__
 <div class="fws">
 __CARDS__
 </div>
+
+<h2>FM-1 won't start or won't update?</h2>
+<a class="unbrick" href="unbrick/"><b>FM-1 UNBRICKER</b><br>Puts M-VAVE's stock firmware back over USB, through the chip's own update mode: for an FM-1 that won't start, or a newer FM-1 stuck on a build that ignores updates. A program for Windows, one command for macOS and Linux; it backs up first and asks before it writes. <u>Open the unbricker</u></a>
 
 <h2>Also by RedtailWorks: Orrery</h2>
 <a class="open1 orrery" href="https://rustypawz.github.io/orrery/"><img src="img/orrery.png" width="1200" height="630" alt="Orrery's patch canvas: circular modules for clocks, sequencers, chords, synths, drums and effects, wired together and grouped into labelled sections" loading="lazy">
