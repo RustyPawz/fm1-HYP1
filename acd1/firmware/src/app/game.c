@@ -353,8 +353,7 @@ static void gm_draw_title(void)
     text_c(120, 76, &FONT_XS, gm_what(), K_DIM);
     scpy(t, GM_LEVEL[gm.level]);
     text_c(60, 96, &FONT_S, t, K_TEXT);
-    itoa_u(GM_BARS[gm.bars], t);
-    scpy(t + strlen(t), " BARS");
+    scpy(itoa_u(GM_BARS[gm.bars], t), " BARS");
     text_c(180, 96, &FONT_S, t, K_TEXT);
     text_c(60, 114, &FONT_XS, "KNOB 1", K_DIM);
     text_c(180, 114, &FONT_XS, "KNOB 2", K_DIM);
